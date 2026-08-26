@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lớp 1: Gradient viền (trái → phải) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#001844B7"
+                android:endColor="#1844B7"
+                android:angle="0" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <!-- Lớp 2: Nền solid, inset 1dp để lộ viền gradient -->
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#07184C" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</layer-list>

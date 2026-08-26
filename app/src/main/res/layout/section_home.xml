@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal">
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_union"
+        android:layout_marginEnd="4dp"/>
+    <TextView
+        android:id="@+id/title_section"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/white"
+        android:fontFamily="@font/inter_18pt_medium"
+        android:textSize="20sp"
+        android:text="Vibes With"/>
+
+    <LinearLayout
+        android:id="@+id/btn_see_all"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingVertical="6dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="4dp"
+        android:background="@drawable/bg_btn_100"
+        android:orientation="horizontal">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/see_all"
+            android:textSize="16sp"
+            android:textColor="#7B9DFF"
+            android:fontFamily="@font/inter_18pt_semibold"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_arrow_right"/>
+
+    </LinearLayout>
+
+
+
+
+</LinearLayout>

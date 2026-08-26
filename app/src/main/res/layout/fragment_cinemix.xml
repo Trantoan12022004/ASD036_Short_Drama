@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    tools:context=".ui.home.CinemixFragment">
+
+    <!-- Layout con chuyển sang LinearLayout dọc -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical">
+
+        <!-- 1. Banner Carousel ViewPager2 -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vpBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <!-- 2. Section Vibes -->
+        <include
+            android:id="@+id/section_vibes"
+            layout="@layout/section_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp" />
+
+        <!-- 3. Danh sách Tags -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTags"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_tag" />
+
+        <!-- 4. Section Trending -->
+        <include
+            android:id="@+id/section_trending"
+            layout="@layout/section_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp" />
+
+        <!-- 5. Danh sách Trendings -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTrendings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_trending_mini" />
+
+        <!-- 4. Section New Release -->
+        <include
+            android:id="@+id/section_release"
+            layout="@layout/section_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp" />
+
+        <!-- 5. Danh sách New Release -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_release"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_trending_mini" />
+
+        <!-- 4. Section Spotlight Drama -->
+        <include
+            android:id="@+id/spotlight"
+            layout="@layout/section_home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp" />
+
+        <!-- 5. Danh sách Spotlight Drama -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_spotlight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_trending_mini" />
+
+        <include
+            android:id="@+id/movie_best"
+            layout="@layout/movie_best"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

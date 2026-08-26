@@ -1,0 +1,3 @@
+rootProject.name = "ShortDrama3"
+include ':app'
+include ':security'

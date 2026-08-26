@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginEnd="16dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Ảnh nền Poster có bo góc -->
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/ivCardMovie"
+        android:layout_width="96dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/card_demo"
+        app:layout_constraintDimensionRatio="2:3"
+        app:riv_corner_radius="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:layout_marginEnd="2dp"
+            android:gravity="center"
+            app:layout_constraintBottom_toBottomOf="@id/ivCardMovie"
+            app:layout_constraintEnd_toEndOf="parent">
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:src="@drawable/ic_play" />
+            <TextView
+                android:id="@+id/tv_count_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="999.9K"
+                android:textSize="14sp"
+                android:textColor="@color/white"
+                android:fontFamily="@font/inter_18pt_semibold"/>
+
+        </LinearLayout>
+
+    <com.example.basekotlin.util.AlwaysMarqueeTextView
+        android:id="@+id/tvMovieTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/inter_18pt_semibold"
+        android:text="Film Hehehe Film Hehehe Film Hehehe"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="@id/ivCardMovie"
+        app:layout_constraintStart_toStartOf="@id/ivCardMovie"
+        app:layout_constraintTop_toBottomOf="@id/ivCardMovie" />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

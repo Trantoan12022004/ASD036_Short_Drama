@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
+    android:padding="16dp"
+    tools:context=".ui.age.AgeConfirmActivity">
+
+    <com.example.basekotlin.util.GlassyCardView
+        android:id="@+id/glassyCardView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cornerRadius="32dp"
+        app:glassBackground="#3D040C29"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_age_confirm"
+        app:layout_constraintEnd_toEndOf="@+id/btn_age_confirm"
+        app:layout_constraintStart_toStartOf="@+id/btn_age_confirm"
+        app:layout_constraintTop_toTopOf="@+id/btn_age_confirm" />
+    <com.example.basekotlin.util.AlwaysMarqueeTextView
+        android:id="@+id/btn_age_confirm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="12dp"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:fontFamily="@font/archivo_bold"
+        android:textColor="@android:color/white"
+        android:text="@string/age_confirm"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/glassyCardView">
+
+        <com.example.basekotlin.util.AlwaysMarqueeTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:fontFamily="@font/inter_18pt_medium"
+            android:text="@string/are_you_old_enough"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/you_must_be_older_than_12_years_old_to_access_these_contents_please_confirm_your_age"
+            android:textColor="#99FFFFFF" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.example.basekotlin.util.AlwaysMarqueeTextView
+                android:id="@+id/btnDeny"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter_18pt_semibold"
+                android:background="@drawable/bg_btn_no"
+                android:gravity="center"
+                android:padding="13dp"
+                android:text="@string/i_m_not_12_yet"
+                android:textColor="@color/white" />
+
+            <com.example.basekotlin.util.AlwaysMarqueeTextView
+                android:id="@+id/btnAgree"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/inter_18pt_semibold"
+                android:background="@drawable/bg_btn_yes"
+                android:gravity="center"
+                android:padding="13dp"
+                android:text="@string/i_m_older_than_12"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

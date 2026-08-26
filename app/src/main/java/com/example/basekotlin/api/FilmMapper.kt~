@@ -1,0 +1,22 @@
+package com.example.basekotlin.api
+
+import com.example.basekotlin.model.MovieCard
+
+object FilmMapper {
+    private fun List<LocaleTextResponse>.pickValue(preferredLang: String = "en"): String {
+        return firstOrNull { it.languageCode == preferredLang }?.value
+            ?: firstOrNull()?.value
+            ?: ""
+    }
+
+    fun FilmListResponse.toMovieCard(preferredLang: String = "en"): MovieCard {
+        return MovieCard(
+            id = id,
+            title = names.pickValue(preferredLang),
+            posterUrl = covers.pickValue(preferredLang),
+            rating = rating.toFloat(),
+            viewCount = viewCount,
+            badgeText = categories.firstOrNull()?.slug
+        )
+    }
+}

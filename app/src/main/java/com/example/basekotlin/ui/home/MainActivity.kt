@@ -1,0 +1,110 @@
+package com.example.basekotlin.ui.home
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.view.View
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.viewpager2.widget.ViewPager2
+import com.example.basekotlin.R
+import com.example.basekotlin.base.BaseActivity
+import com.example.basekotlin.base.tap
+import com.example.basekotlin.databinding.ActivityMainBinding
+import com.example.basekotlin.ui.home.search.SearchActivity
+import com.example.basekotlin.util.SystemUtil
+
+class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
+
+    private val tabLayouts = mutableListOf<LinearLayout>()
+    private val tabIcons = mutableListOf<ImageView>()
+    private val tabTexts = mutableListOf<TextView>()
+    private var currentTab = 0
+
+
+    override fun initView() {
+        // Setup Tabs
+        tabLayouts.addAll(listOf(binding.viewBottom.tabCinemix, binding.viewBottom.tabPlaylist, binding.viewBottom.tabSettings))
+        tabIcons.addAll(listOf(binding.viewBottom.ivCinemix, binding.viewBottom.ivPlaylist, binding.viewBottom.ivSettings))
+        tabTexts.addAll(listOf(binding.viewBottom.tvCinemix, binding.viewBottom.tvPlaylist, binding.viewBottom.tvSettings))
+        val adapter = MainPagerAdapter(this)
+        binding.viewPager.adapter = adapter
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                selectTab(position)
+            }
+        })
+        binding.viewPager.isUserInputEnabled = false
+
+        tabLayouts.forEachIndexed { index, layout ->
+            layout.setOnClickListener {
+                binding.viewPager.setCurrentItem(index, false)
+            }
+        }
+
+        selectTab(0)
+    }
+
+    override fun bindView() {
+        binding.viewTop.btnSearch.tap {
+            startNextActivity(SearchActivity::class.java, null)
+        }
+    }
+
+
+
+    private fun selectTab(position: Int) {
+        if (position == currentTab && tabTexts[position].visibility == View.VISIBLE) return
+        currentTab = position
+        // Xử lý ẩn/hiện view_top: Chỉ hiển thị ở Tab 0, ẩn khi ở Tab 1 và Tab 2
+        if (position == 0) {
+            binding.viewTop.root.visibility = View.VISIBLE
+        } else {
+            binding.viewTop.root.visibility = View.GONE
+        }
+
+        val selectedColor = ContextCompat.getColor(this, R.color.white)
+        val unselectedColor = 0xFF998E9E.toInt()
+        val bgselectedColor = R.drawable.bg_btn_nav
+
+        tabLayouts.forEachIndexed { index, layout ->
+            val isSelected = index == position
+
+            // === THÊM XỬ LÝ BACKGROUND TẠI ĐÂY ===
+            if (isSelected) {
+                layout.setBackgroundResource(bgselectedColor)
+            } else {
+                layout.setBackgroundResource(0) // Xóa background khi bỏ chọn (hoặc dùng layout.background = null)
+            }
+
+            // Set màu Icon
+            tabIcons[index].setColorFilter(if (isSelected) selectedColor else unselectedColor)
+
+            // Xử lý hiển thị & Animation cho TextView
+            val textView = tabTexts[index]
+            if (isSelected) {
+                textView.visibility = View.VISIBLE
+                AnimatorSet().apply {
+                    playTogether(
+                        ObjectAnimator.ofFloat(textView, "alpha", 0f, 1f),
+                        ObjectAnimator.ofFloat(textView, "translationX", -20f, 0f)
+                    )
+                    duration = 250
+                    start()
+                }
+            } else {
+                ObjectAnimator.ofFloat(textView, "alpha", 1f, 0f).apply {
+                    duration = 150
+                    addListener(object : AnimatorListenerAdapter() {
+                        override fun onAnimationEnd(animation: Animator) {
+                            textView.visibility = View.GONE
+                        }
+                    })
+                    start()
+                }
+            }
+        }
+    }
+}
