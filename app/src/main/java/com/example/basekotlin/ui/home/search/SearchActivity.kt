@@ -149,7 +149,7 @@ class SearchActivity : BaseActivity<ActivitySearchBinding>(ActivitySearchBinding
         if (isLoading) {
             binding.pbSearchLoading.visible()
             binding.rvSearchResults.gone()
-            binding.tvEmptyResult.gone()
+            binding.layoutEmptyState.gone()
             return
         }
 
@@ -161,17 +161,17 @@ class SearchActivity : BaseActivity<ActivitySearchBinding>(ActivitySearchBinding
         // Nếu ô tìm kiếm rỗng, không hiển thị gì ở khu vực search result
         if (currentQuery.isEmpty()) {
             binding.rvSearchResults.gone()
-            binding.tvEmptyResult.gone()
+            binding.layoutEmptyState.gone()
             return
         }
 
         // Nếu có từ khóa nhưng không có kết quả trả về -> hiện thông báo No Result
         if (results.isEmpty()) {
             binding.rvSearchResults.gone()
-            binding.tvEmptyResult.visible()
+            binding.layoutEmptyState.visible()
         } else {
             // Có kết quả tìm kiếm -> hiển thị RecyclerView và gán dữ liệu
-            binding.tvEmptyResult.gone()
+            binding.layoutEmptyState.gone()
             binding.rvSearchResults.visible()
             searchResultAdapter.addListData(results.toMutableList())
         }

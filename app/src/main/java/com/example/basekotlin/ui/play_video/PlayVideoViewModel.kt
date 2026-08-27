@@ -34,20 +34,47 @@ class PlayVideoViewModel(application: Application) : AndroidViewModel(applicatio
     private val _errorMessage: MutableStateFlow<String?> = MutableStateFlow(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
+    // Tải chi tiết phim: hiển thị ngay dữ liệu đã có trong DB, nếu chưa đủ toàn bộ tập thì gọi API tải tiếp
     fun loadFilmDetail(movieId: Long) {
         viewModelScope.launch {
             _isLoading.value = true
+
+            // Bước 1: Kiểm tra danh sách tập hiện có trong Room DB
+            val localEpisodes = localEpisodeRepository.getEpisodesForMovieDirect(movieId)
+            val hasLocalData = localEpisodes.isNotEmpty()
+
+            var isFullEpisodes = false
+            if (hasLocalData) {
+                val firstEpisode = localEpisodes[0]
+                val expectedTotal = firstEpisode.totalEpisode
+                if (expectedTotal > 0 && localEpisodes.size >= expectedTotal) {
+                    isFullEpisodes = true
+                }
+                // Phát ngay dữ liệu tập đang có để người dùng không phải chờ
+                val detail = FilmMapper.buildFilmDetailFromEntities(movieId, localEpisodes, codeLang)
+                _filmDetail.value = detail
+            }
+
+            // Nếu DB đã đủ toàn bộ các tập thì không cần gọi API nữa
+            if (isFullEpisodes) {
+                _isLoading.value = false
+                return@launch
+            }
+
+            // Bước 2: Gọi API lấy đầy đủ tất cả các tập của phim này với độ ưu tiên cao nhất
             val result = movieRepository.getMovieDetail(movieId)
             if (result.isSuccess) {
                 val detail = result.getOrNull()
-                _filmDetail.value = detail
                 if (detail != null) {
+                    _filmDetail.value = detail
                     cacheEpisodes(detail)
                 }
             } else {
                 val exception = result.exceptionOrNull()
                 Log.e("PlayVideoViewModel", "Load film detail failed", exception)
-                _errorMessage.value = exception?.message
+                if (!hasLocalData) {
+                    _errorMessage.value = exception?.message
+                }
             }
             _isLoading.value = false
         }
@@ -62,7 +89,8 @@ class PlayVideoViewModel(application: Application) : AndroidViewModel(applicatio
         }
         val episodeEntities = mutableListOf<EpisodeEntity>()
         for (segment in episodeList) {
-            val entity = FilmMapper.toEpisodeEntity(detail, segment, codeLang)
+            // KHÔNG truyền lang - toEpisodeEntity() lưu raw data đa ngôn ngữ
+            val entity = FilmMapper.toEpisodeEntity(detail, segment)
             if (entity != null) {
                 episodeEntities.add(entity)
             }

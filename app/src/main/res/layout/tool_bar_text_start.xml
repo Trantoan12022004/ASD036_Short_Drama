@@ -1,22 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_btn_100"
+    android:padding="12dp"
+    android:orientation="horizontal"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="72dp"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:paddingHorizontal="@dimen/_8sdp">
-
         <LinearLayout
             android:id="@+id/layout_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_alignParentStart="true"
-            android:layout_toStartOf="@id/iv_right"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
@@ -38,22 +32,13 @@
                 android:fontFamily="@font/outfit_medium"
                 android:includeFontPadding="false"
                 android:text="@string/please_select_a_language_to_continue"
-                android:textColor="@color/white"
+                android:textColor="#99FFFFFF"
                 android:textSize="12sp" />
 
         </LinearLayout>
-
-
         <ImageView
             android:id="@+id/iv_right"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:padding="@dimen/_6sdp"
-            app:tint="@color/white"
-            android:src="@drawable/ic_check" />
-
-    </RelativeLayout>
-
-</RelativeLayout>
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_check1" />
+</LinearLayout>

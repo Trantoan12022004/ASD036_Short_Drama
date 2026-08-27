@@ -1,9 +1,24 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="328dp"
-    android:height="52dp"
-    android:viewportWidth="328"
-    android:viewportHeight="52">
-  <path
-      android:pathData="M10,0L318,0A10,10 0,0 1,328 10L328,42A10,10 0,0 1,318 52L10,52A10,10 0,0 1,0 42L0,10A10,10 0,0 1,10 0z"
-      android:fillColor="#EAEAEA"/>
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Lớp 1: Gradient viền (trái → phải) -->
+  <item>
+    <shape android:shape="rectangle">
+      <gradient
+          android:startColor="#001844B7"
+          android:endColor="#3DFFFFFF"
+          android:angle="0" />
+      <corners android:radius="100dp" />
+    </shape>
+  </item>
+  <!-- Lớp 2: Nền solid, inset 1dp để lộ viền gradient -->
+  <item
+      android:left="1dp"
+      android:top="1dp"
+      android:right="1dp"
+      android:bottom="1dp">
+    <shape android:shape="rectangle">
+      <solid android:color="#FF0B040C" />
+      <corners android:radius="100dp" />
+    </shape>
+  </item>
+</layer-list>

@@ -11,10 +11,13 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityMovieTagBinding
 import com.example.basekotlin.model.MovieCard
 import com.example.basekotlin.model.MovieEntity
+import com.example.basekotlin.model.resolvePoster
+import com.example.basekotlin.model.resolveTitle
 import com.example.basekotlin.ui.home.MainViewModel
 import com.example.basekotlin.ui.home.adapter.CategoryMovieCardAdapter
 import com.example.basekotlin.ui.home.adapter.TopSearchMovieCardAdapter
 import com.example.basekotlin.ui.play_video.PlayVideoActivity
+import com.example.basekotlin.util.SystemUtil
 import kotlinx.coroutines.launch
 
 class MovieTagActivity : BaseActivity<ActivityMovieTagBinding>(ActivityMovieTagBinding::inflate) {
@@ -37,6 +40,9 @@ class MovieTagActivity : BaseActivity<ActivityMovieTagBinding>(ActivityMovieTagB
     }
 
     override fun initView() {
+        // Set ngôn ngữ hiện tại cho adapter trước khi setup
+        categoryAdapter.lang = SystemUtil.getPreLanguage(this)
+
         // Cài đặt adapter cho RecyclerView
         setupAdapters()
 
@@ -101,10 +107,12 @@ class MovieTagActivity : BaseActivity<ActivityMovieTagBinding>(ActivityMovieTagB
     }
 
     private fun onMovieItemClicked(movieCard: MovieEntity) {
+        val lang = SystemUtil.getPreLanguage(this)
         val bundle = Bundle().apply {
             putLong("EXTRA_MOVIE_ID", movieCard.id)
-            putString("EXTRA_MOVIE_TITLE", movieCard.title)
-            putString("EXTRA_MOVIE_POSTER", movieCard.posterUrl)
+            // Resolve tên và poster đúng ngôn ngữ hiện tại
+            putString("EXTRA_MOVIE_TITLE", movieCard.resolveTitle(lang))
+            putString("EXTRA_MOVIE_POSTER", movieCard.resolvePoster(lang))
         }
         startNextActivity(PlayVideoActivity::class.java, bundle)
     }

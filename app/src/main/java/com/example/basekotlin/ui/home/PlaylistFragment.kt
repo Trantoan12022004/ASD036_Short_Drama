@@ -91,29 +91,58 @@ class PlaylistFragment : BaseFragment<FragmentPlaylistBinding>() {
                 launch {
                     viewModel.recentlyWatched.collect { itemList ->
                         recentAdapter.addListData(itemList.toMutableList())
+                        // Cập nhật lại giao diện ẩn/hiện empty state khi danh sách thay đổi
+                        updateTabVisibility()
                     }
                 }
                 // Observe danh sách favorites
                 launch {
                     viewModel.favorites.collect { itemList ->
                         favoriteAdapter.addListData(itemList.toMutableList())
+                        // Cập nhật lại giao diện ẩn/hiện empty state khi danh sách thay đổi
+                        updateTabVisibility()
                     }
                 }
             }
         }
     }
 
+    /**
+     * Cập nhật hiển thị giao diện theo tab đang chọn và kiểm tra dữ liệu để ẩn/hiện layoutEmptyState
+     */
     private fun updateTabVisibility() {
         if (currentTabIndex == 0) {
-            binding.rvRecently.visible()
-            binding.rvFavorite.gone()
+            // Tab "Đã xem gần đây"
             binding.tvRecently.setBackgroundResource(R.drawable.bg_btn_100_select)
             binding.tvFavorite.setBackgroundResource(R.drawable.bg_search_bar)
+            binding.rvFavorite.gone()
+
+            val isRecentEmpty = recentAdapter.itemCount == 0
+            if (isRecentEmpty) {
+                // Không có item -> Ẩn RV recently và hiện layoutEmptyState
+                binding.rvRecently.gone()
+                binding.layoutEmptyState.visible()
+            } else {
+                // Có item -> Hiện RV recently và ẩn layoutEmptyState
+                binding.rvRecently.visible()
+                binding.layoutEmptyState.gone()
+            }
         } else {
-            binding.rvRecently.gone()
-            binding.rvFavorite.visible()
+            // Tab "Yêu thích"
             binding.tvRecently.setBackgroundResource(R.drawable.bg_search_bar)
             binding.tvFavorite.setBackgroundResource(R.drawable.bg_btn_100_select)
+            binding.rvRecently.gone()
+
+            val isFavoriteEmpty = favoriteAdapter.itemCount == 0
+            if (isFavoriteEmpty) {
+                // Không có item -> Ẩn RV favorite và hiện layoutEmptyState
+                binding.rvFavorite.gone()
+                binding.layoutEmptyState.visible()
+            } else {
+                // Có item -> Hiện RV favorite và ẩn layoutEmptyState
+                binding.rvFavorite.visible()
+                binding.layoutEmptyState.gone()
+            }
         }
     }
 }

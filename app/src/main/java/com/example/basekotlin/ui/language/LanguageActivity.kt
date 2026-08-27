@@ -30,7 +30,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>(ActivityLanguageB
     override fun bindView() {
         binding.viewTop.ivLeft.visible()
         binding.viewTop.ivLeft.tap { onBack() }
-        binding.viewTop.ivRight.setImageResource(R.drawable.ic_check)
+        binding.viewTop.ivRight.setImageResource(R.drawable.ic_check1)
         binding.viewTop.ivRight.tap {
             SystemUtil.saveLocale(this, codeLang)
 

@@ -60,123 +60,17 @@
                 android:checked="false"
                 android:buttonTint="@color/radio_button_tint" />
         </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/subItalian"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Italian"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_18pt_semibold" />
-
-            <RadioButton
-                android:id="@+id/rbItalian"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:checked="false"
-                android:buttonTint="@color/radio_button_tint" />
-    </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/subTurkish"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Turkish"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_18pt_semibold" />
-
-            <RadioButton
-                android:id="@+id/rbTurkish"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:checked="false"
-                android:buttonTint="@color/radio_button_tint" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/subVietnamese"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Vietnamese"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_18pt_semibold" />
-
-            <RadioButton
-                android:id="@+id/rbVietnamese"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:checked="false"
-                android:buttonTint="@color/radio_button_tint" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/subWelsh"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Welsh"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_18pt_semibold" />
-
-            <RadioButton
-                android:id="@+id/rbWelsh"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:checked="false"
-                android:buttonTint="@color/radio_button_tint" />
-        </LinearLayout>
-
-
         <TextView
             android:id="@+id/btn_done"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Done"
+            android:text="@string/done"
             android:textSize="16sp"
             android:textColor="@color/white"
             android:padding="12dp"
             android:gravity="center"
             android:layout_marginTop="24dp"
             android:fontFamily="@font/inter_18pt_semibold"
-            android:background="@drawable/bg_btn_8"/>
+            android:background="@drawable/bg_btn_done"/>
     </LinearLayout>
 </LinearLayout>

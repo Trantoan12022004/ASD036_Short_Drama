@@ -52,6 +52,13 @@
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_intro_sn" />
 
+            <ImageView
+                android:id="@+id/iv_circle_04"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:src="@drawable/ic_intro_sn" />
+
         </LinearLayout>
 
         <TextView
@@ -60,12 +67,12 @@
             android:layout_height="48dp"
             android:gravity="center_vertical"
             android:layout_alignParentEnd="true"
-            android:fontFamily="@font/plusjakartasans_bold"
+            android:fontFamily="@font/inter_18pt_medium"
             android:paddingVertical="@dimen/_5sdp"
             android:paddingStart="@dimen/_12sdp"
             android:text="@string/next"
             android:textColor="#B79BFF"
-            android:textSize="@dimen/_12ssp" />
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/btn_start"
@@ -73,11 +80,12 @@
             android:layout_height="48dp"
             android:gravity="center_vertical"
             android:layout_alignParentEnd="true"
+            android:fontFamily="@font/inter_18pt_medium"
             android:paddingVertical="@dimen/_5sdp"
             android:paddingStart="@dimen/_12sdp"
             android:text="@string/next"
             android:textColor="@color/black"
-            android:textSize="@dimen/_12ssp"
+            android:textSize="20sp"
             android:visibility="gone" />
 
     </RelativeLayout>

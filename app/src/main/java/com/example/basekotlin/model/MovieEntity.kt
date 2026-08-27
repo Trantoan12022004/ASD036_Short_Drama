@@ -2,14 +2,18 @@ package com.example.basekotlin.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.basekotlin.api.LocaleTextResponse
 
-// Bảng catalog phim đầy đủ - nguồn dữ liệu chính cho toàn bộ màn Home
+// Bảng catalog phim đầy đủ - nguồn dữ liệu chính cho toàn bộ màn Home.
+// Lưu toàn bộ danh sách đa ngôn ngữ (names, covers) từ API để resolve đúng ngôn ngữ khi hiển thị.
 @Entity(tableName = "movies")
 data class MovieEntity(
     @PrimaryKey val id: Long,
     val legacyId: String,
-    val title: String,
-    val posterUrl: String,
+    // Toàn bộ tên phim theo từng ngôn ngữ - resolve khi đọc ra UI theo codeLang hiện tại
+    val names: List<LocaleTextResponse>,
+    // Toàn bộ URL poster theo từng ngôn ngữ - resolve khi đọc ra UI theo codeLang hiện tại
+    val covers: List<LocaleTextResponse>,
     val rating: Float,
     val viewCount: Long,
     val searchCount: Long,
@@ -27,3 +31,21 @@ data class MovieEntity(
     val spotlightOrder: Int = Int.MAX_VALUE,
     val syncedAt: Long = System.currentTimeMillis()
 )
+
+// Resolve tên phim theo ngôn ngữ ưu tiên, fallback sang ngôn ngữ đầu tiên nếu không có
+fun MovieEntity.resolveTitle(lang: String): String {
+    val matched = names.firstOrNull { it.languageCode == lang }?.value
+    if (matched != null) {
+        return matched
+    }
+    return names.firstOrNull()?.value ?: ""
+}
+
+// Resolve URL poster theo ngôn ngữ ưu tiên, fallback sang ngôn ngữ đầu tiên nếu không có
+fun MovieEntity.resolvePoster(lang: String): String {
+    val matched = covers.firstOrNull { it.languageCode == lang }?.value
+    if (matched != null) {
+        return matched
+    }
+    return covers.firstOrNull()?.value ?: ""
+}

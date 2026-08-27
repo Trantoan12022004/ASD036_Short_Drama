@@ -22,6 +22,10 @@ interface EpisodeDao {
     @Query("SELECT * FROM episodes WHERE movieId = :movieId ORDER BY episodeNumber ASC")
     fun getEpisodesForMovie(movieId: Long): Flow<List<EpisodeEntity>>
 
+    // Lấy toàn bộ danh sách tập của phim trực tiếp dưới dạng List
+    @Query("SELECT * FROM episodes WHERE movieId = :movieId ORDER BY episodeNumber ASC")
+    suspend fun getEpisodesForMovieDirect(movieId: Long): List<EpisodeEntity>
+
     // Chỉ lấy các tập đã phát vượt ngưỡng "đã xem" (lastWatchedAt > 0)
     @Query("SELECT * FROM episodes WHERE lastWatchedAt > 0 ORDER BY lastWatchedAt DESC")
     fun getRecentlyWatched(): Flow<List<EpisodeEntity>>

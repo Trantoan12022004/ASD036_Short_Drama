@@ -9,7 +9,7 @@
     <!-- Ảnh nền Poster có bo góc -->
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/ivCardMovie"
-        android:layout_width="96dp"
+        android:layout_width="120dp"
         android:layout_height="0dp"
         android:scaleType="centerCrop"
         android:src="@drawable/card_demo"

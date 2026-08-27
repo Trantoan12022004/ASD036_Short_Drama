@@ -12,7 +12,7 @@ class MainPagerAdapter(activity: FragmentActivity) : FragmentStateAdapter(activi
         return when (position) {
             0 -> CinemixFragment()
             1 -> PlaylistFragment()
-            2 -> CinemixFragment()
+            2 -> SettingFragment()
             else -> CinemixFragment()
         }
     }

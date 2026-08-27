@@ -11,11 +11,15 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ItemSearchBinding
 import com.example.basekotlin.databinding.ItemSearchSkeletonBinding
 import com.example.basekotlin.model.MovieEntity
+import com.example.basekotlin.model.resolvePoster
+import com.example.basekotlin.model.resolveTitle
 import java.util.Locale
 
 class CategoryMovieCardAdapter : BaseAdapter<MovieEntity, ViewBinding>() {
 
     var onClick: ((MovieEntity) -> Unit)? = null
+    // Ngôn ngữ hiện tại để resolve tên/poster, set từ Activity/Fragment trước khi addListData
+    var lang: String = "en"
 
     // Cờ loading: true = hiện skeleton, false = hiện data thật
     private var isLoading: Boolean = true
@@ -97,9 +101,11 @@ class CategoryMovieCardAdapter : BaseAdapter<MovieEntity, ViewBinding>() {
 
         val currentContext = binding.root.context
 
-        if (item.posterUrl.isNotEmpty()) {
+        // Resolve poster URL theo ngôn ngữ hiện tại
+        val resolvedPoster = item.resolvePoster(lang)
+        if (resolvedPoster.isNotEmpty()) {
             Glide.with(currentContext)
-                .load(item.posterUrl)
+                .load(resolvedPoster)
                 .placeholder(R.drawable.card_demo)
                 .error(R.drawable.card_demo)
                 .into(binding.ivCardMovie)
@@ -110,7 +116,8 @@ class CategoryMovieCardAdapter : BaseAdapter<MovieEntity, ViewBinding>() {
         val viewCountInK = item.viewCount / 1000000.0
         val viewCountText = String.format(Locale.US, "%.1f", viewCountInK)
         binding.tvCountView.text = currentContext.getString(R.string.view, viewCountText)
-        binding.tvMovieTitle.text = item.title
+        // Resolve tên phim theo ngôn ngữ hiện tại
+        binding.tvMovieTitle.text = item.resolveTitle(lang)
     }
 
     override fun onCLick(binding: ViewBinding, item: MovieEntity, layoutPosition: Int) {

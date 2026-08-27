@@ -25,6 +25,10 @@ class LocalEpisodeRepository(context: Context) {
         return episodeDao.getEpisodesForMovie(movieId)
     }
 
+    suspend fun getEpisodesForMovieDirect(movieId: Long): List<EpisodeEntity> {
+        return episodeDao.getEpisodesForMovieDirect(movieId)
+    }
+
     suspend fun getEpisodeById(episodeId: Long): EpisodeEntity? {
         return episodeDao.getEpisodeById(episodeId)
     }

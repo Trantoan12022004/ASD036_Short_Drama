@@ -162,6 +162,10 @@
             android:name=".ui.home.movie_tag.SpotlightActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.home.no_internet.NoInternetActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

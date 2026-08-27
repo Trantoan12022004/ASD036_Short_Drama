@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">ShortDrama3</string>
-
     <string name="english" translatable="false">English</string>
     <string name="french" translatable="false">French</string>
     <string name="portuguese" translatable="false">Portuguese</string>
@@ -9,7 +8,6 @@
     <string name="hindi" translatable="false">Hindi</string>
     <string name="indonesia" translatable="false">Indonesia</string>
     <string name="china" translatable="false">China</string>
-
     <string name="Send_Email">Send Email</string>
     <string name="There_is_no">There is no</string>
     <string name="feedback_failed">Feedback failed</string>
@@ -20,25 +18,25 @@
     <string name="this_action_may_contain_advertising">This action may contain advertising</string>
     <string name="your_opinion_matter_to_us">Your opinion matter to us</string>
     <string name="if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then">If you enjoy this ShortDrama3, would \nyou mind rating us on the Google Play, then?</string>
-
     <string name="language">Language</string>
     <string name="rate">Rate</string>
     <string name="share">Share</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="next">Next</string>
-    <string name="quit">Quit</string>
+    <string name="quit">Exit App?</string>
     <string name="cancel">Cancel</string>
     <string name="continue_">Continue</string>
-    <string name="are_you_sure_want_to_quit_app">Are you sure want to quit app?</string>
+    <string name="are_you_sure_want_to_quit_app">Are you sure you want to exit the app</string>
     <string name="please_choose_a_language">Please choose a language</string>
     <string name="no_internet_connection">No Internet Connection!</string>
-
-    <string name="title_intro_01">Title</string>
-    <string name="title_intro_02">Title</string>
-    <string name="title_intro_03">Title</string>
-    <string name="content_intro_01">Content</string>
-    <string name="content_intro_02">Content</string>
-    <string name="content_intro_03">Content</string>
+    <string name="title_intro_01">Enormous Film Set</string>
+    <string name="title_intro_02">New Daily Drama Shorts</string>
+    <string name="title_intro_03">Favorite Shorts Saver</string>
+    <string name="title_intro_04">Smooth &amp; High Quality</string>
+    <string name="content_intro_01">A huge collections of film ready to play</string>
+    <string name="content_intro_02">Everyday entertaining shorts to watch</string>
+    <string name="content_intro_03">Put the short you love in bookmark</string>
+    <string name="content_intro_04">High definition shorts for you to enjoy</string>
     <string name="about">About</string>
     <string name="feedback">Feedback</string>
     <string name="settings">Settings</string>
@@ -91,19 +89,6 @@
     <string name="episode_locked">Episode is locked</string>
     <string name="episode_index_format">Episode %1$d/%2$d</string>
     <string name="subtitle_off">Off</string>
-
-
-    <string-array name="random_notifications">
-        <item>Choose from hundreds of clothing templates and start designing today.</item>
-        <item>Create unique T-shirts, hoodies, shirts, jackets, and pants with ease.</item>
-        <item>Add text, stickers, emojis, and drawings to personalize your design.</item>
-        <item>Use brushes, shapes, and colors to bring your creative ideas to life.</item>
-        <item>Edit your design anytime with Undo and Redo for maximum flexibility.</item>
-        <item>Explore the latest clothing templates and customize them your way.</item>
-        <item>Save your finished design in high quality and share it with friends.</item>
-        <item>Start creating stylish outfits with powerful and easy-to-use design tools.</item>
-    </string-array>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="see_all">See All</string>
     <string name="trending_now">Trending Now</string>
@@ -120,6 +105,27 @@
     <string name="no_recently_watched">No recently watched movies</string>
     <string name="no_favorites">No favorite movies yet</string>
     <string name="spotlight">Spotlight Drama</string>
+    <string name="no">No</string>
+    <string name="yes">Yes</string>
+    <string name="vibes_with">Vibes With</string>
+    <string name="episode_format">Episode %1$d/%2$d</string>
+    <string name="there_is_no_show_with_the_name_you_are_looking_for_please_try_something_else">There is no show with the name you are looking for. Please try something else :(((</string>
+    <string name="no_internet">No Internet</string>
+    <string name="no_internet_connection_available_due_to_network_or_service_issue_please_check_your_connection_and_reload_the_app">No internet connection available due to network or service issue. Please check your connection and reload the app</string>
+    <string name="search_result_not_found">Search Result Not Found</string>
+    <string name="nothing_is_here">Nothing is here</string>
+    <string name="start_watching_something_to_make_this_list_full">Start watching something to make this list full</string>
+    <string name="no_subtitles_available">This movie does not support subtitles</string>
+    <string-array name="random_notifications">
+        <item>Choose from hundreds of clothing templates and start designing today.</item>
+        <item>Create unique T-shirts, hoodies, shirts, jackets, and pants with ease.</item>
+        <item>Add text, stickers, emojis, and drawings to personalize your design.</item>
+        <item>Use brushes, shapes, and colors to bring your creative ideas to life.</item>
+        <item>Edit your design anytime with Undo and Redo for maximum flexibility.</item>
+        <item>Explore the latest clothing templates and customize them your way.</item>
+        <item>Save your finished design in high quality and share it with friends.</item>
+        <item>Start creating stylish outfits with powerful and easy-to-use design tools.</item>
+    </string-array>
 
 
 </resources>

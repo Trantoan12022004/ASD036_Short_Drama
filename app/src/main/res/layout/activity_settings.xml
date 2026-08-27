@@ -7,6 +7,13 @@
 
     <include
         android:id="@+id/view_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginHorizontal="@dimen/_12sdp"
         layout="@layout/tool_bar" />
 
     <LinearLayout
@@ -63,7 +70,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_right" />
+                android:src="@drawable/ic_navigate_next" />
 
         </LinearLayout>
 
@@ -103,7 +110,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_right" />
+                android:src="@drawable/ic_navigate_next" />
 
         </LinearLayout>
 
@@ -142,7 +149,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_right" />
+                android:src="@drawable/ic_navigate_next" />
 
         </LinearLayout>
 
@@ -208,7 +215,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_right" />
+                android:src="@drawable/ic_navigate_next" />
 
         </LinearLayout>
 

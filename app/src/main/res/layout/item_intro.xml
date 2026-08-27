@@ -43,8 +43,8 @@
             android:includeFontPadding="false"
             android:text="@string/title_intro_01"
             android:textColor="@color/white"
-            android:fontFamily="@font/anton_regular"
-            android:textSize="@dimen/_18ssp" />
+            android:fontFamily="@font/archivo_bold"
+            android:textSize="22sp" />
 
         <TextView
             android:id="@+id/tv_content"
@@ -54,7 +54,7 @@
             android:includeFontPadding="false"
             android:text="@string/content_intro_01"
             android:textColor="@color/white"
-            android:fontFamily="@font/outfit_bold"
-            android:textSize="@dimen/_14ssp" />
+            android:fontFamily="@font/inter_18pt_medium"
+            android:textSize="14sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -9,20 +9,29 @@ import androidx.viewpager2.widget.ViewPager2
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tapNoHandle
-import com.example.basekotlin.model.IntroModel
 import com.example.basekotlin.databinding.ActivityIntroBinding
+import com.example.basekotlin.model.IntroModel
 import com.example.basekotlin.ui.intro.adapter.IntroAdapter
 import com.example.basekotlin.ui.permission.PermissionActivity
 import kotlin.math.abs
 
 class IntroActivity : BaseActivity<ActivityIntroBinding>(ActivityIntroBinding::inflate) {
 
+    // Danh sách các ImageView hiển thị chấm tròn indicator
     private var dots: Array<ImageView>? = null
+    // Danh sách dữ liệu các trang Intro
     private var listIntro: ArrayList<IntroModel> = ArrayList()
 
     override fun initView() {
-        dots = arrayOf(binding.ivCircle01, binding.ivCircle02, binding.ivCircle03)
+        // Khởi tạo mảng indicator với đầy đủ 4 chấm tròn
+        dots = arrayOf(
+            binding.ivCircle01,
+            binding.ivCircle02,
+            binding.ivCircle03,
+            binding.ivCircle04
+        )
 
+        // Thêm dữ liệu 4 trang Intro
         listIntro.add(
             IntroModel(
                 R.string.title_intro_01, R.string.content_intro_01, R.drawable.intro_1
@@ -38,18 +47,25 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(ActivityIntroBinding::i
                 R.string.title_intro_03, R.string.content_intro_03, R.drawable.intro_3
             )
         )
+        listIntro.add(
+            IntroModel(
+                R.string.title_intro_04, R.string.content_intro_04, R.drawable.intro_4
+            )
+        )
 
+        // Gán adapter cho ViewPager2
         val introAdapter = IntroAdapter()
         introAdapter.addListData(listIntro)
         binding.viewPager2.adapter = introAdapter
-
     }
 
     override fun bindView() {
+        // Thiết lập cấu hình hiển thị cho ViewPager2
         binding.viewPager2.clipToPadding = false
         binding.viewPager2.clipChildren = false
         binding.viewPager2.offscreenPageLimit = 3
         binding.viewPager2.getChildAt(0).overScrollMode = RecyclerView.OVER_SCROLL_ALWAYS
+
         val compositePageTransformer = CompositePageTransformer()
         compositePageTransformer.addTransformer(MarginPageTransformer(100))
         compositePageTransformer.addTransformer { page, position ->
@@ -59,23 +75,25 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(ActivityIntroBinding::i
             page.alpha = 1.0f - (1.0f - 0.3f) * absPosition
         }
         binding.viewPager2.setPageTransformer(compositePageTransformer)
+
+        // Lắng nghe sự kiện đổi trang trên ViewPager2
         binding.viewPager2.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             @SuppressLint("SetTextI18n")
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
+                // Cập nhật trạng thái indicator theo vị trí hiện tại
                 changeContentInit(position)
 
-                when (position) {
-                    0, 1 -> {
-                        binding.btnNext.tapNoHandle {
-                            binding.viewPager2.currentItem = binding.viewPager2.currentItem + 1
-                        }
+                // Kiểm tra xem có phải trang cuối cùng (trang thứ 4 - index 3) hay không
+                val lastIndex = listIntro.size - 1
+                if (position == lastIndex) {
+                    binding.btnNext.tapNoHandle {
+                        startNextActivity()
                     }
-
-                    2 -> {
-                        binding.btnNext.tapNoHandle {
-                            startNextActivity()
-                        }
+                } else {
+                    binding.btnNext.tapNoHandle {
+                        val nextPosition = binding.viewPager2.currentItem + 1
+                        binding.viewPager2.currentItem = nextPosition
                     }
                 }
             }
@@ -83,20 +101,24 @@ class IntroActivity : BaseActivity<ActivityIntroBinding>(ActivityIntroBinding::i
     }
 
     private fun startNextActivity() {
-//        if (SharedPreUtils.getInstance().getCountOpenApp(this) > 1) {
-//            startNextActivity(MainActivity::class.java, null)
-//        } else {
-//            startNextActivity(PermissionActivity::class.java, null)
-//        }
+        // Chuyển sang màn hình xin quyền
         startNextActivity(PermissionActivity::class.java, null)
         finish()
     }
 
+    // Cập nhật trạng thái chọn/chưa chọn của các chấm tròn indicator
     private fun changeContentInit(position: Int) {
-        for (i in 0..2) {
-            if (i == position) dots!![i].setImageResource(R.drawable.ic_intro_s) else dots!![i].setImageResource(
-                R.drawable.ic_intro_sn
-            )
+        val dotsArray = dots
+        if (dotsArray != null) {
+            val totalDots = dotsArray.size
+            for (i in 0 until totalDots) {
+                val dotImageView = dotsArray[i]
+                if (i == position) {
+                    dotImageView.setImageResource(R.drawable.ic_intro_s)
+                } else {
+                    dotImageView.setImageResource(R.drawable.ic_intro_sn)
+                }
+            }
         }
     }
 

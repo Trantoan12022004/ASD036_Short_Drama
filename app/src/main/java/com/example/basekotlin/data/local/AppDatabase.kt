@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.example.basekotlin.data.local.converter.Converters
 import com.example.basekotlin.data.local.dao.EpisodeDao
 import com.example.basekotlin.data.local.dao.MovieCatalogDao
 import com.example.basekotlin.model.CategoryEntity
@@ -11,8 +13,11 @@ import com.example.basekotlin.model.EpisodeEntity
 import com.example.basekotlin.model.MovieCategoryCrossRef
 import com.example.basekotlin.model.MovieEntity
 
-// Bỏ hẳn WatchedEpisode/MovieCard khỏi schema Room: toàn bộ trạng thái "đã xem"/"yêu thích"
-// giờ nằm trong bảng episodes (EpisodeEntity). Nâng version lên 5 vì đổi cấu trúc bảng episodes.
+// Nâng version lên 7 vì thay đổi schema của 3 bảng:
+// - movies: title/posterUrl → names/covers (List<LocaleTextResponse>)
+// - episodes: movieTitle/posterUrl → movieNames/posters (List<LocaleTextResponse>)
+// - categories: name → translations (List<LocaleTextResponse>)
+// fallbackToDestructiveMigration() sẽ xóa cache cũ, app tự sync lại từ API.
 @Database(
     entities = [
         CategoryEntity::class,
@@ -20,9 +25,10 @@ import com.example.basekotlin.model.MovieEntity
         MovieCategoryCrossRef::class,
         EpisodeEntity::class
     ],
-    version = 5,
+    version = 7,
     exportSchema = false
 )
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun movieCatalogDao(): MovieCatalogDao
     abstract fun episodeDao(): EpisodeDao

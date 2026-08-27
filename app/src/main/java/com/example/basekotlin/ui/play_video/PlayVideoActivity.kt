@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.widget.SeekBar
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.annotation.OptIn
 import androidx.core.content.ContextCompat
@@ -31,6 +32,7 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.base.tapNoHandle
 import com.example.basekotlin.base.visible
 import com.example.basekotlin.databinding.ActivityPlayVideoBinding
+import com.example.basekotlin.dialog.SelectLanguage
 import com.example.basekotlin.ui.home.MainViewModel
 import com.example.basekotlin.ui.play_video.adapter.EpisodeFeedAdapter
 import com.example.basekotlin.ui.play_video.adapter.EpisodeNumberAdapter
@@ -67,6 +69,9 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
     private val episodeNumberAdapter = EpisodeNumberAdapter()
 
     private var currentSnapPosition: Int = 0
+
+    // Cờ đánh dấu đã load chi tiết phim lần đầu tiên hay chưa
+    private var isFirstDetailLoad: Boolean = true
 
     // Trạng thái phát đang chọn, được áp lại cho player mới mỗi khi đổi tập
     private var subtitleEnabled: Boolean = false
@@ -148,7 +153,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
 
         binding.btnSubtitle.tap {
-            toggleSubtitle()
+            onSubtitleButtonClicked()
         }
 
         setupSpeedOptionClicks()
@@ -302,38 +307,48 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         episodeNumberAdapter.addListData(numberList.toMutableList())
         applyEpisodeGridMaxHeight(numberList.size)
 
-        // Xác định vị trí tập cần phát ban đầu
-        var targetPosition = 0
-        if (initialEpisodeId > 0L && episodeList != null) {
-            var index = 0
-            while (index < episodeList.size) {
-                val segment = episodeList[index]
-                if (segment.id == initialEpisodeId) {
-                    targetPosition = index
-                    break
+        if (isFirstDetailLoad) {
+            isFirstDetailLoad = false
+
+            // Xác định vị trí tập cần phát ban đầu
+            var targetPosition = 0
+            if (initialEpisodeId > 0L && episodeList != null) {
+                var index = 0
+                while (index < episodeList.size) {
+                    val segment = episodeList[index]
+                    if (segment.id == initialEpisodeId) {
+                        targetPosition = index
+                        break
+                    }
+                    index = index + 1
                 }
-                index = index + 1
             }
-        }
 
-        // Cập nhật trạng thái tập đang chọn
-        currentSnapPosition = targetPosition
-        viewModel.setCurrentEpisodeIndex(targetPosition)
-        episodeNumberAdapter.currentIndex = targetPosition
-        updateEpisodeInfoText(targetPosition)
-        updateFavoriteIcon()
-        hideCenterPlayIcon()
+            // Cập nhật trạng thái tập đang chọn
+            currentSnapPosition = targetPosition
+            viewModel.setCurrentEpisodeIndex(targetPosition)
+            episodeNumberAdapter.currentIndex = targetPosition
+            updateEpisodeInfoText(targetPosition)
+            updateFavoriteIcon()
+            hideCenterPlayIcon()
 
-        // Cuộn feed đến đúng tập phim
-        binding.rvEpisodes.scrollToPosition(targetPosition)
+            // Cuộn feed đến đúng tập phim
+            binding.rvEpisodes.scrollToPosition(targetPosition)
 
-        // Bắt đầu phát video sau khi RecyclerView hoàn thành layout
-        binding.rvEpisodes.post {
-            if (isDestroyed || isFinishing) {
-                return@post
+            // Bắt đầu phát video sau khi RecyclerView hoàn thành layout
+            binding.rvEpisodes.post {
+                if (isDestroyed || isFinishing) {
+                    return@post
+                }
+                feedAdapter.playAt(targetPosition)
+                applyAllPlaybackSettings()
             }
-            feedAdapter.playAt(targetPosition)
-            applyAllPlaybackSettings()
+        } else {
+            // Khi API cập nhật thêm các tập mới về trong lúc đang xem:
+            // Cập nhật lại text số tập và highlight tập hiện tại mà không phát lại video
+            updateEpisodeInfoText(currentSnapPosition)
+            updateFavoriteIcon()
+            episodeNumberAdapter.currentIndex = currentSnapPosition
         }
     }
 
@@ -344,7 +359,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         if (detail != null && detail.totalEpisode != null) {
             total = detail.totalEpisode
         }
-        val text = "Episode ${position + 1}/$total"
+        val text = getString(R.string.episode_format, position + 1, total)
         binding.tvEpisodeNameIndex.text = text
     }
 
@@ -519,16 +534,58 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
     }
 
-    private fun toggleSubtitle() {
-        subtitleEnabled = !subtitleEnabled
-        Log.d(TAG_SUBTITLE, "=== User bấm nút Subtitle: subtitleEnabled=$subtitleEnabled ===")
-        // Cập nhật icon theo trạng thái mới
-        updateSubtitleButtonIcon()
-        applySubtitleState()
-        if (!subtitleEnabled) {
-            clearSubtitleOverlay()
+    /**
+     * Xử lý sự kiện khi ấn nút Subtitle
+     */
+    private fun onSubtitleButtonClicked() {
+        val hasSubtitle = hasMovieSubtitle()
+        if (hasSubtitle) {
+            // Phim có hỗ trợ phụ đề -> Mở dialog chọn ngôn ngữ
+            val dialog = SelectLanguage(
+                context = this,
+                isSubtitleEnabled = subtitleEnabled,
+                onSelect = { isSelected ->
+                    subtitleEnabled = isSelected
+                    Log.d(TAG_SUBTITLE, "=== User chọn Subtitle từ Dialog: subtitleEnabled=$subtitleEnabled ===")
+                    updateSubtitleButtonIcon()
+                    applySubtitleState()
+                    if (!subtitleEnabled) {
+                        clearSubtitleOverlay()
+                    }
+                }
+            )
+            dialog.show()
+        } else {
+            // Phim không hỗ trợ phụ đề -> Hiển thị Toast thông báo
+            Toast.makeText(
+                this,
+                getString(R.string.no_subtitles_available),
+                Toast.LENGTH_SHORT
+            ).show()
         }
-        Log.d(TAG_PLAY_VIDEO, "toggleSubtitle enabled=$subtitleEnabled")
+    }
+
+    /**
+     * Kiểm tra xem phim hoặc tập hiện tại có phụ đề hay không
+     */
+    private fun hasMovieSubtitle(): Boolean {
+        val detail = viewModel.filmDetail.value
+        if (detail != null && detail.subtitle == true) {
+            return true
+        }
+        val currentSegment = feedAdapter.getSegmentAt(currentSnapPosition)
+        if (currentEpisodeHasSubtitle(currentSegment)) {
+            return true
+        }
+        val episodeList = detail?.episodes
+        if (!episodeList.isNullOrEmpty()) {
+            for (segment in episodeList) {
+                if (currentEpisodeHasSubtitle(segment)) {
+                    return true
+                }
+            }
+        }
+        return false
     }
 
     // Đổi icon nút phụ đề giữa trạng thái bật (ic_subtitles_select) và tắt (ic_subtitles)

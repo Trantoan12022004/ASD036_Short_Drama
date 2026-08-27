@@ -88,7 +88,7 @@ class SharedPreUtils {
     }
 
     fun getBoolean(key: String, value: Boolean): Boolean {
-        return mSharePref?.getBoolean(key, value) ?: true
+        return mSharePref?.getBoolean(key, value) ?: value
     }
 
     fun isRated(context: Context): Boolean {

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black"
+    android:background="@drawable/bg_main"
     tools:context=".ui.welcome.WelcomeActivity">
 
     <!-- Top Logo & Name -->
@@ -51,8 +51,8 @@
             android:layout_height="wrap_content"
             android:text="@string/welcome_back"
             android:layout_marginTop="@dimen/_2sdp"
-            android:fontFamily="@font/anton_regular"
-            android:textColor="#9C73FF"
+            android:fontFamily="@font/inter_18pt_semibold"
+            android:textColor="#7B9DFF"
             android:textSize="20sp" />
 
         <TextView
@@ -73,7 +73,7 @@
         android:id="@+id/iv_main_diamond"
         android:layout_width="320dp"
         android:layout_height="213dp"
-        android:src="@drawable/ic_share"
+        android:src="@drawable/ic_welcome"
         android:scaleType="centerInside"
         android:layout_marginTop="28dp"
         app:layout_constraintEnd_toEndOf="parent"

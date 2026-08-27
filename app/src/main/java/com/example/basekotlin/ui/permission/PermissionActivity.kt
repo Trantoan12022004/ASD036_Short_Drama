@@ -14,6 +14,8 @@ import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityPermissionBinding
 import com.example.basekotlin.ui.age.AgeConfirmActivity
+import com.example.basekotlin.ui.home.MainActivity
+import com.example.basekotlin.util.GlobalData
 import com.example.basekotlin.util.PermissionManager
 import com.example.basekotlin.util.SharedPreUtils
 
@@ -30,49 +32,102 @@ class PermissionActivity :
     private var memoryClickCount = 0
     private var writeClickCount = 0
 
+    // Cờ đánh dấu đang cập nhật trạng thái Switch từ code để tránh kích hoạt listener lặp vô tận
+    private var isUpdatingSwitchState = false
+
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
             updateSwitchStates()
         }
 
     override fun initView() {
+        // Lấy số lần đã bấm yêu cầu quyền từ SharedPreferences
         notificationClickCount = sharedPreUtils.getNotificationPermissionClickCount(this)
         memoryClickCount = sharedPreUtils.getMemoryPermissionClickCount(this)
+        // Cập nhật trạng thái hiển thị của các switch
         updateSwitchStates()
     }
 
     override fun bindView() {
+        // Xử lý sự kiện khi bấm nút Tiếp tục
         binding.tvContinue.tap {
             goToMain()
         }
 
+        // Lắng nghe sự kiện click và vuốt switch thông báo
         bindPermissionRow(
             switch = binding.swNotification,
             rowLayout = binding.llNotification,
-            onRequest = { handleNotificationPermission() }
+            checkGranted = {
+                val isGranted = PermissionManager.checkNotificationPermission(this)
+                isGranted
+            },
+            onRequest = {
+                handleNotificationPermission()
+            }
         )
+
+        // Lắng nghe sự kiện click và vuốt switch bộ nhớ
         bindPermissionRow(
             switch = binding.swMemory,
             rowLayout = binding.llMemory,
-            onRequest = { handleMemoryPermission() }
+            checkGranted = {
+                val isGranted = PermissionManager.checkReadPermission(this)
+                isGranted
+            },
+            onRequest = {
+                handleMemoryPermission()
+            }
         )
+
+        // Lắng nghe sự kiện click và vuốt switch ghi cài đặt
         bindPermissionRow(
             switch = binding.swWrite,
             rowLayout = binding.llWrite,
-            onRequest = { handleWritePermission() }
+            checkGranted = {
+                val isGranted = PermissionManager.checkWritePermission(this)
+                isGranted
+            },
+            onRequest = {
+                handleWritePermission()
+            }
         )
     }
 
     private fun bindPermissionRow(
         switch: CompoundButton,
         rowLayout: View,
+        checkGranted: () -> Boolean,
         onRequest: () -> Unit
     ) {
-        switch.setOnClickListener {
-            onRequest()
+        // Lắng nghe sự kiện thay đổi trạng thái (bắt được cả khi click và khi vuốt/gạt switch)
+        switch.setOnCheckedChangeListener { buttonView, _ ->
+            // Nếu đang cập nhật từ code thì bỏ qua không xử lý
+            if (isUpdatingSwitchState) {
+                return@setOnCheckedChangeListener
+            }
+
+            val isGranted = checkGranted()
+            if (!isGranted) {
+                // Nếu chưa được cấp quyền thì giữ switch ở trạng thái tắt cho đến khi cấp quyền thành công
+                isUpdatingSwitchState = true
+                buttonView.isChecked = false
+                isUpdatingSwitchState = false
+
+                // Gọi hàm yêu cầu quyền
+                onRequest()
+            } else {
+                // Nếu đã được cấp quyền thì giữ switch luôn bật
+                isUpdatingSwitchState = true
+                buttonView.isChecked = true
+                isUpdatingSwitchState = false
+            }
         }
+
+        // Xử lý khi người dùng bấm vào toàn bộ dòng item
         rowLayout.setOnClickListener {
-            if (switch.isEnabled) {
+            val isGranted = checkGranted()
+            if (!isGranted) {
                 onRequest()
             }
         }
@@ -126,27 +181,41 @@ class PermissionActivity :
 
     override fun onResume() {
         super.onResume()
+        // Cập nhật lại trạng thái switch khi quay lại màn hình
         updateSwitchStates()
     }
 
     private fun updateSwitchStates() {
+        isUpdatingSwitchState = true
+
+        val isNotificationGranted = PermissionManager.checkNotificationPermission(this)
         updateSwitchState(
             switch = binding.swNotification,
-            isGranted = PermissionManager.checkNotificationPermission(this)
+            isGranted = isNotificationGranted
         )
+
+        val isMemoryGranted = PermissionManager.checkReadPermission(this)
         updateSwitchState(
             switch = binding.swMemory,
-            isGranted = PermissionManager.checkReadPermission(this)
+            isGranted = isMemoryGranted
         )
+
+        val isWriteGranted = PermissionManager.checkWritePermission(this)
         updateSwitchState(
             switch = binding.swWrite,
-            isGranted = PermissionManager.checkWritePermission(this)
+            isGranted = isWriteGranted
         )
+
+        isUpdatingSwitchState = false
     }
 
     private fun updateSwitchState(switch: CompoundButton, isGranted: Boolean) {
         switch.isChecked = isGranted
-        switch.isEnabled = !isGranted
+        if (isGranted) {
+            switch.isEnabled = false
+        } else {
+            switch.isEnabled = true
+        }
     }
 
     private fun openNotificationSettings() {
@@ -165,7 +234,15 @@ class PermissionActivity :
 
     @OptIn(UnstableApi::class)
     private fun goToMain() {
-        startNextActivity(AgeConfirmActivity::class.java, null)
+        // Kiểm tra trạng thái xác nhận độ tuổi
+        val isAgeConfirmed = sharedPreUtils.getBoolean(GlobalData.IS_AGE_CONFIRM, false)
+        if (isAgeConfirmed) {
+            // Đã xác nhận -> Đi thẳng vào MainActivity
+            startNextActivity(MainActivity::class.java, null)
+        } else {
+            // Chưa xác nhận -> Mở màn hình AgeConfirmActivity
+            startNextActivity(AgeConfirmActivity::class.java, null)
+        }
         finishAffinity()
     }
 

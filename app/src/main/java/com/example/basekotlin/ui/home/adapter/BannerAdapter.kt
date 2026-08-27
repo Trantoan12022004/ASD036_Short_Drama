@@ -128,7 +128,7 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
             return
         }
 
-        binding.btnWatchNow.tap {
+        binding.btnWatchNow.setOnClickListener {
             val listener = onWatchNowClick
             if (listener != null) {
                 listener(item)
@@ -142,7 +142,7 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
             }
         }
 
-        binding.root.tap {
+        binding.root.setOnClickListener {
             val listener = onItemClick
             if (listener != null) {
                 listener(item)

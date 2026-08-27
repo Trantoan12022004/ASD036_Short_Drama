@@ -10,9 +10,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.example.basekotlin.R
+import com.example.basekotlin.ads.IsNetWork
 import com.example.basekotlin.base.BaseActivity
 import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ActivityMainBinding
+import com.example.basekotlin.ui.home.no_internet.NoInternetActivity
 import com.example.basekotlin.ui.home.search.SearchActivity
 import com.example.basekotlin.util.SystemUtil
 
@@ -45,6 +47,23 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         }
 
         selectTab(0)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Kiểm tra kết nối Internet khi màn hình MainActivity hiển thị
+        checkInternetConnection()
+    }
+
+    /**
+     * Kiểm tra trạng thái mạng, nếu không có mạng thì mở NoInternetActivity
+     */
+    private fun checkInternetConnection() {
+        val isConnected = IsNetWork.haveNetworkConnection(this)
+        if (!isConnected) {
+            // Chuyển sang màn hình NoInternetActivity
+            startNextActivity(NoInternetActivity::class.java, null)
+        }
     }
 
     override fun bindView() {

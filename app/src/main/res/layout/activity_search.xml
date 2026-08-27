@@ -128,17 +128,40 @@
                 android:layout_gravity="center"
                 android:visibility="gone" />
 
-            <!-- Thông báo khi không tìm thấy kết quả -->
-            <TextView
-                android:id="@+id/tvEmptyResult"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/layoutEmptyState"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:fontFamily="@font/inter_18pt_medium"
-                android:text="@string/no_results_found"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:visibility="gone" />
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="240dp"
+                    android:layout_height="172dp"
+                    android:src="@drawable/ic_age_no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:fontFamily="@font/inter_18pt_semibold"
+                    android:text="Search Result Not Found"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:fontFamily="@font/inter_18pt_medium"
+                    android:text="@string/there_is_no_show_with_the_name_you_are_looking_for_please_try_something_else"
+                    android:textColor="#9CA3AF"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </FrameLayout>
     </LinearLayout>
 

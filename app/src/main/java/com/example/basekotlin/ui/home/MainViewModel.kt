@@ -5,7 +5,9 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.basekotlin.api.FilmDetailResponse
+import com.example.basekotlin.api.FilmMapper
 import com.example.basekotlin.api.FilmMapper.toMovieCard
+import com.example.basekotlin.api.LocaleTextResponse
 import com.example.basekotlin.data.local.repository.LocalCatalogRepository
 import com.example.basekotlin.data.local.repository.LocalEpisodeRepository
 import com.example.basekotlin.data.local.repository.MovieRepository
@@ -61,17 +63,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _isLoading: MutableStateFlow<Boolean> = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    // Danh sách tập phim "đã xem gần đây" (chỉ tính tập đã phát > 10 giây, xem PlayVideoActivity)
+    // Danh sách tập phim "đã xem gần đây" (chỉ tính tập đã phát > 10 giây, xem PlayVideoActivity).
+    // Resolve tên/poster theo codeLang hiện tại khi map sang WatchedEpisode.
     val recentlyWatched: StateFlow<List<WatchedEpisode>> = localEpisodeRepository.getRecentlyWatched()
-        .map { list -> list.map { entity -> entity.toWatchedEpisode() } }
+        .map { list -> list.map { entity -> entity.toWatchedEpisode(codeLang) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
-    // Danh sách tập phim yêu thích
+    // Danh sách tập phim yêu thích. Resolve tên/poster theo codeLang hiện tại.
     val favorites: StateFlow<List<WatchedEpisode>> = localEpisodeRepository.getFavoriteEpisodes()
-        .map { list -> list.map { entity -> entity.toWatchedEpisode() } }
+        .map { list -> list.map { entity -> entity.toWatchedEpisode(codeLang) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
-    // Trending (banner + mini list), cờ yêu thích được suy ra từ trạng thái yêu thích của tập 1
+    // Trending (banner + mini list), cờ yêu thích được suy ra từ trạng thái yêu thích của tập 1.
+    // Resolve tên/poster theo codeLang hiện tại khi map sang MovieCard.
     val bannerMovies: StateFlow<List<MovieCard>> = combine(
         localCatalogRepository.getTrendingMovies(),
         localEpisodeRepository.getFavoriteEpisodeIds()
@@ -79,11 +83,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val favoriteIdSet = favoriteEpisodeIds.toSet()
         movieEntities.map { entity ->
             val isFavorite = favoriteIdSet.contains(entity.firstEpisodeId)
-            entity.toMovieCard(isFavorite = isFavorite)
+            entity.toMovieCard(lang = codeLang, isFavorite = isFavorite)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
-    // New Release
+    // New Release. Resolve tên/poster theo codeLang hiện tại.
     val allMovies: StateFlow<List<MovieCard>> = combine(
         localCatalogRepository.getNewReleaseMovies(),
         localEpisodeRepository.getFavoriteEpisodeIds()
@@ -91,11 +95,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val favoriteIdSet = favoriteEpisodeIds.toSet()
         movieEntities.map { entity ->
             val isFavorite = favoriteIdSet.contains(entity.firstEpisodeId)
-            entity.toMovieCard(isFavorite = isFavorite)
+            entity.toMovieCard(lang = codeLang, isFavorite = isFavorite)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
-    // Spotlight
+    // Spotlight. Resolve tên/poster theo codeLang hiện tại.
     val topRateMovies: StateFlow<List<MovieCard>> = combine(
         localCatalogRepository.getSpotlightMovies(),
         localEpisodeRepository.getFavoriteEpisodeIds()
@@ -103,13 +107,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val favoriteIdSet = favoriteEpisodeIds.toSet()
         movieEntities.map { entity ->
             val isFavorite = favoriteIdSet.contains(entity.firstEpisodeId)
-            entity.toMovieCard(isFavorite = isFavorite)
+            entity.toMovieCard(lang = codeLang, isFavorite = isFavorite)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
-    // Top Search (chưa có UI hiển thị yêu thích nên không cần merge cờ favorite)
+    // Top Search. Resolve tên/poster theo codeLang hiện tại.
     val topSearchMovies: StateFlow<List<MovieCard>> = localCatalogRepository.getTopSearchMovies()
-        .map { movieEntities -> movieEntities.map { entity -> entity.toMovieCard() } }
+        .map { movieEntities -> movieEntities.map { entity -> entity.toMovieCard(lang = codeLang) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
 
     val allCategories: StateFlow<List<CategoryEntity>> = localCatalogRepository.getAllCategories()
@@ -207,12 +211,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 nextFavoriteState = true
             }
 
-            // Placeholder chỉ dùng nếu tập 1 chưa từng có row trong Room (trường hợp hiếm)
+            // Placeholder chỉ dùng nếu tập 1 chưa từng có row trong Room (trường hợp hiếm).
+            // Tạo placeholder với toàn bộ raw data đa ngôn ngữ từ MovieEntity.
             val placeholder = EpisodeEntity(
                 id = firstEpisodeId,
                 movieId = movieEntity.id,
-                movieTitle = movieEntity.title,
-                posterUrl = movieEntity.posterUrl,
+                movieNames = movieEntity.names,
+                posters = movieEntity.covers,
                 episodeNumber = 1,
                 totalEpisode = movieEntity.totalEpisode,
                 url = null,
@@ -228,6 +233,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun loadFilmDetail(movieId: Long) {
         viewModelScope.launch {
             _isLoading.value = true
+
+            // Bước 1: Kiểm tra danh sách tập hiện có trong Room DB
+            val localEpisodes = localEpisodeRepository.getEpisodesForMovieDirect(movieId)
+            val hasLocalData = localEpisodes.isNotEmpty()
+
+            var isFullEpisodes = false
+            if (hasLocalData) {
+                val firstEpisode = localEpisodes[0]
+                val expectedTotal = firstEpisode.totalEpisode
+                if (expectedTotal > 0 && localEpisodes.size >= expectedTotal) {
+                    isFullEpisodes = true
+                }
+                val detail = FilmMapper.buildFilmDetailFromEntities(movieId, localEpisodes, codeLang)
+                _filmDetail.value = detail
+            }
+
+            if (isFullEpisodes) {
+                _isLoading.value = false
+                return@launch
+            }
+
+            // Bước 2: Gọi API lấy đầy đủ tất cả các tập của phim nếu DB chưa đủ
             val result = movieRepository.getMovieDetail(movieId)
             if (result.isSuccess) {
                 val detail = result.getOrNull()
@@ -235,7 +262,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 val exception = result.exceptionOrNull()
                 Log.e("MainViewModel", "Load film detail failed", exception)
-                _errorMessage.value = exception?.message
+                if (!hasLocalData) {
+                    _errorMessage.value = exception?.message
+                }
             }
             _isLoading.value = false
         }

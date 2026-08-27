@@ -17,7 +17,7 @@
         android:textColor="@color/white"
         android:fontFamily="@font/inter_18pt_medium"
         android:textSize="20sp"
-        android:text="Vibes With"/>
+        android:text="@string/vibes_with"/>
 
     <LinearLayout
         android:id="@+id/btn_see_all"

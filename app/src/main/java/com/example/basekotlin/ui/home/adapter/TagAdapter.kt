@@ -7,9 +7,12 @@ import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ItemTagBinding
 import com.example.basekotlin.model.CategoryEntity
 import com.example.basekotlin.model.TagModel
+import com.example.basekotlin.model.resolveName
 
 class TagAdapter: BaseAdapter<CategoryEntity, ItemTagBinding>() {
     var onClick : ((CategoryEntity) -> Unit)? = null
+    // Ngôn ngữ hiện tại để resolve tên thể loại, set từ Fragment trước khi addListData
+    var lang: String = "en"
     override fun setBinding(
         inflater: LayoutInflater,
         parent: ViewGroup,
@@ -29,7 +32,8 @@ class TagAdapter: BaseAdapter<CategoryEntity, ItemTagBinding>() {
         item: CategoryEntity,
         layoutPosition: Int
     ) {
-        binding.tvTag.text = item.name
+        // Resolve tên thể loại theo ngôn ngữ hiện tại
+        binding.tvTag.text = item.resolveName(lang)
     }
 
     override fun onCLick(binding: ItemTagBinding, item: CategoryEntity, layoutPosition: Int) {

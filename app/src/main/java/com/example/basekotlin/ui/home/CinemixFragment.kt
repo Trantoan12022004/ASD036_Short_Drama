@@ -26,13 +26,15 @@ import com.example.basekotlin.databinding.FragmentCinemixBinding
 import com.example.basekotlin.model.MovieCard
 import com.example.basekotlin.model.TagModel
 import com.example.basekotlin.ui.home.adapter.BannerAdapter
-import com.example.basekotlin.ui.home.adapter.MovieCardAdapter
+import com.example.basekotlin.ui.home.adapter.MovieCardAdapter1
 import com.example.basekotlin.ui.home.adapter.TagAdapter
 import com.example.basekotlin.ui.home.movie_tag.MovieTagActivity
 import com.example.basekotlin.ui.home.movie_tag.NewReleaseActivity
 import com.example.basekotlin.ui.home.movie_tag.SpotlightActivity
 import com.example.basekotlin.ui.home.movie_tag.TrendingActivity
 import com.example.basekotlin.ui.play_video.PlayVideoActivity
+import com.example.basekotlin.model.resolveName
+import com.example.basekotlin.util.SystemUtil
 import kotlinx.coroutines.launch
 import kotlin.getValue
 import kotlin.jvm.java
@@ -47,9 +49,9 @@ class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
     private lateinit var bannerAdapter: BannerAdapter
     private val viewModel: MainViewModel by activityViewModels()
     private val tagAdapter = TagAdapter()
-    private val trendingAdapter = MovieCardAdapter()
-    private val releaseAdapter = MovieCardAdapter()
-    private val topRateAdapter = MovieCardAdapter()
+    private val trendingAdapter = MovieCardAdapter1()
+    private val releaseAdapter = MovieCardAdapter1()
+    private val topRateAdapter = MovieCardAdapter1()
 
     // Handler to schedule auto-scroll tasks
     private val autoScrollHandler: Handler = Handler(Looper.getMainLooper())
@@ -108,6 +110,8 @@ class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
 
         // Setup ViewPager2 carousel visual effects and transformers
         setupBannerViewPager()
+        // Set ngôn ngữ hiện tại cho tagAdapter trước khi setup
+        tagAdapter.lang = SystemUtil.getPreLanguage(requireContext())
         setupTagListAdapter()
         setupTrendingAdapter()
         setupReleaseAdapter()
@@ -227,7 +231,9 @@ class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
         tagAdapter.onClick = { category ->
             val bundle = Bundle().apply {
                 putLong("EXTRA_CATEGORY_ID", category.id)
-                putString("EXTRA_CATEGORY_NAME", category.name)
+                // Resolve tên thể loại đúng ngôn ngữ khi truyền sang MovieTagActivity
+                val lang = SystemUtil.getPreLanguage(requireContext())
+                putString("EXTRA_CATEGORY_NAME", category.resolveName(lang))
             }
             startNextActivity(MovieTagActivity::class.java, bundle)
         }

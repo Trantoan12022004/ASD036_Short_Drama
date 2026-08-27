@@ -10,11 +10,17 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.example.basekotlin.data.local.repository.SyncRepository
 import com.example.basekotlin.ui.splash.SplashActivity
 import com.example.basekotlin.ui.welcome.WelcomeActivity
 import com.example.basekotlin.util.NotificationHelper
 import com.example.basekotlin.util.SharedPreUtils
+import com.example.basekotlin.util.SystemUtil
 import com.facebook.FacebookSdk
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 
 class MyApplication : Application(),
@@ -22,6 +28,9 @@ class MyApplication : Application(),
     DefaultLifecycleObserver {
 
     private var isStartApp = true
+
+    // Scope cấp ứng dụng không bị huỷ khi các Activity bị finish
+    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     companion object {
         private lateinit var appContext: Context
@@ -45,6 +54,28 @@ class MyApplication : Application(),
         registerActivityLifecycleCallbacks(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 
+        // Gọi đồng bộ catalog và episodes ngay từ khi khởi động app
+        syncCatalogOnAppStart()
+    }
+
+    // Khởi chạy đồng bộ dữ liệu phim ngầm từ API lưu vào Room DB
+    private fun syncCatalogOnAppStart() {
+        applicationScope.launch {
+            try {
+                val codeLang = SystemUtil.getPreLanguage(this@MyApplication)
+                val syncRepository = SyncRepository(this@MyApplication)
+                val result = syncRepository.syncIfNeeded(preferredLang = codeLang)
+                if (result.isSuccess) {
+                    Log.d(TAG, "Đồng bộ dữ liệu khi khởi động app thành công")
+                } else {
+                    val exception = result.exceptionOrNull()
+                    val message = exception?.message
+                    Log.e(TAG, "Đồng bộ dữ liệu khi khởi động app thất bại: $message")
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Lỗi xảy ra trong quá trình đồng bộ nền", e)
+            }
+        }
     }
 
     // Khi app quay lại foreground (VD: user thoát app -> vào lại)

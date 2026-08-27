@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
+    android:padding="16dp">
+
+    <!-- Header Glassy Background -->
+    <com.example.basekotlin.util.GlassyCardView
+        android:id="@+id/glassyCardView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cornerRadius="32dp"
+        app:glassBackground="#3D040C29"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_age_confirm"
+        app:layout_constraintEnd_toEndOf="@+id/btn_age_confirm"
+        app:layout_constraintStart_toStartOf="@+id/btn_age_confirm"
+        app:layout_constraintTop_toTopOf="@+id/btn_age_confirm" />
+
+    <com.example.basekotlin.util.AlwaysMarqueeTextView
+        android:id="@+id/btn_age_confirm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/archivo_bold"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="12dp"
+        android:text="@string/no_internet"
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Center Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/glassyCardView">
+
+        <!-- Icon / Illustration -->
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="240dp"
+            android:layout_height="172dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_no_wifi" />
+
+        <!-- Title -->
+        <com.example.basekotlin.util.AlwaysMarqueeTextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="@font/inter_18pt_semibold"
+            android:gravity="center"
+            android:text="@string/no_internet_connection"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="2dp"
+            android:fontFamily="@font/inter_18pt_medium"
+            android:gravity="center"
+            android:text="@string/no_internet_connection_available_due_to_network_or_service_issue_please_check_your_connection_and_reload_the_app"
+            android:textColor="#99FFFFFF"
+            android:textSize="13sp" />
+
+        <!-- Try Again Button -->
+        <com.example.basekotlin.util.AlwaysMarqueeTextView
+            android:id="@+id/btnTryAgain"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_btn_yes"
+            android:fontFamily="@font/inter_18pt_semibold"
+            android:gravity="center"
+            android:minWidth="160dp"
+            android:paddingHorizontal="36dp"
+            android:paddingVertical="14dp"
+            android:text="@string/try_again"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

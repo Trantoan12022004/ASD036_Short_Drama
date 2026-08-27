@@ -6,12 +6,16 @@ import com.example.basekotlin.model.MovieCard
 import com.example.basekotlin.model.MovieEntity
 
 object FilmMapper {
+    // Helper: resolve 1 giá trị text theo ngôn ngữ ưu tiên, fallback sang ngôn ngữ đầu tiên
     private fun List<LocaleTextResponse>.pickValue(preferredLang: String = "en"): String {
-        return firstOrNull { it.languageCode == preferredLang }?.value
-            ?: firstOrNull()?.value
-            ?: ""
+        val matched = firstOrNull { it.languageCode == preferredLang }?.value
+        if (matched != null) {
+            return matched
+        }
+        return firstOrNull()?.value ?: ""
     }
 
+    // Map FilmListResponse sang MovieCard để hiển thị trực tiếp (không qua DB)
     fun FilmListResponse.toMovieCard(preferredLang: String = "en"): MovieCard {
         return MovieCard(
             id = id,
@@ -23,12 +27,14 @@ object FilmMapper {
         )
     }
 
-    fun FilmListResponse.toMovieEntity(preferredLang: String): MovieEntity {
+    // Map FilmListResponse sang MovieEntity để lưu vào Room.
+    // KHÔNG resolve lang - lưu thẳng toàn bộ list đa ngôn ngữ từ API.
+    fun FilmListResponse.toMovieEntity(): MovieEntity {
         return MovieEntity(
             id = id,
             legacyId = legacyId,
-            title = names.pickValue(preferredLang),
-            posterUrl = covers.pickValue(preferredLang),
+            names = names,
+            covers = covers,
             rating = rating.toFloat(),
             viewCount = viewCount,
             searchCount = searchCount,
@@ -38,7 +44,9 @@ object FilmMapper {
         )
     }
 
-    fun GenreResponse.toCategoryEntity(preferredLang: String): CategoryEntity? {
+    // Map GenreResponse sang CategoryEntity để lưu vào Room.
+    // KHÔNG resolve lang - lưu thẳng toàn bộ list translations từ API.
+    fun GenreResponse.toCategoryEntity(): CategoryEntity? {
         val categoryId = id
         if (categoryId == null) {
             return null
@@ -49,124 +57,198 @@ object FilmMapper {
         } else {
             resolvedSlug = ""
         }
-        val resolvedName: String
-        if (translations != null) {
-            resolvedName = translations.pickValue(preferredLang)
+        // Nếu không có translations, tạo 1 entry giả từ slug để UI vẫn hiển thị được
+        val resolvedTranslations: List<LocaleTextResponse>
+        if (!translations.isNullOrEmpty()) {
+            resolvedTranslations = translations
         } else {
-            resolvedName = resolvedSlug
+            resolvedTranslations = listOf(LocaleTextResponse(value = resolvedSlug))
         }
-        return CategoryEntity(id = categoryId, slug = resolvedSlug, name = resolvedName)
+        return CategoryEntity(id = categoryId, slug = resolvedSlug, translations = resolvedTranslations)
     }
 
     // Map tập đầu tiên (firstEpisode) của 1 phim trong danh sách sang EpisodeEntity.
     // Được gọi ngay khi đồng bộ catalog để phim nào cũng có sẵn 1 row episode-1 trong Room,
     // nhờ vậy user có thể bấm yêu thích 1 phim ngay từ Home mà không cần mở chi tiết phim trước.
-    fun FilmListResponse.toFirstEpisodeEntity(preferredLang: String): EpisodeEntity? {
+    // KHÔNG resolve lang - lưu thẳng toàn bộ list đa ngôn ngữ từ API.
+    fun FilmListResponse.toFirstEpisodeEntity(): EpisodeEntity? {
         val segment = firstEpisode
         val episodeId = segment.id
         if (episodeId == null) {
             return null
         }
-        val movieTitle = names.pickValue(preferredLang)
-        val moviePoster = covers.pickValue(preferredLang)
+
+        // Resolve số tập: server trả về 0-based index, UI hiển thị 1-based
         val resolvedEpisodeNumber: Int
         if (segment.episodeNumber != null) {
             resolvedEpisodeNumber = segment.episodeNumber + 1
         } else {
             resolvedEpisodeNumber = 1
         }
+
         val resolvedViewCount: Long
         if (segment.viewCount != null) {
             resolvedViewCount = segment.viewCount
         } else {
             resolvedViewCount = viewCount
         }
+
+        // Poster tập: ưu tiên thumbnail riêng, nếu không có dùng covers của phim
+        val resolvedPosters: List<LocaleTextResponse>
+        val thumbnails = segment.thumbnails
+        if (!thumbnails.isNullOrEmpty()) {
+            resolvedPosters = thumbnails
+        } else {
+            resolvedPosters = covers
+        }
+
         return EpisodeEntity(
             id = episodeId,
             movieId = id,
-            movieTitle = movieTitle,
-            posterUrl = resolveEpisodePoster(segment, moviePoster, preferredLang),
+            movieNames = names,
+            posters = resolvedPosters,
             episodeNumber = resolvedEpisodeNumber,
             totalEpisode = totalEpisode,
             url = segment.url,
             premium = segment.premium ?: false,
             rating = segment.rating?.toFloat(),
             viewCount = resolvedViewCount,
-            subtitleUrl = resolveSubtitle(segment, preferredLang)
+            subtitleUrl = resolveSubtitleUrl(segment),
+            subtitles = segment.subtitles,
+            thumbnails = segment.thumbnails
         )
     }
 
     // Map 1 tập phim trong màn chi tiết phim (FilmDetailResponse.episodes) sang EpisodeEntity.
     // Trả về null nếu server không có id cho tập hoặc phim (không đủ dữ liệu để cache).
-    fun toEpisodeEntity(detail: FilmDetailResponse, segment: SegmentResponse, preferredLang: String): EpisodeEntity? {
+    // KHÔNG resolve lang - lưu thẳng toàn bộ list đa ngôn ngữ từ API.
+    fun toEpisodeEntity(detail: FilmDetailResponse, segment: SegmentResponse): EpisodeEntity? {
         val episodeId = segment.id
         val movieId = detail.id
         if (episodeId == null || movieId == null) {
             return null
         }
-        val movieTitle: String
-        if (detail.names != null) {
-            movieTitle = detail.names.pickValue(preferredLang)
+
+        // Lưu toàn bộ names đa ngôn ngữ, nếu không có thì tạo list rỗng
+        val movieNameList: List<LocaleTextResponse>
+        if (!detail.names.isNullOrEmpty()) {
+            movieNameList = detail.names
         } else {
-            movieTitle = ""
+            movieNameList = emptyList()
         }
-        val moviePoster: String
-        if (detail.covers != null) {
-            moviePoster = detail.covers.pickValue(preferredLang)
+
+        // Poster tập: ưu tiên thumbnail riêng, nếu không có dùng covers của phim
+        val resolvedPosters: List<LocaleTextResponse>
+        val thumbnails = segment.thumbnails
+        if (!thumbnails.isNullOrEmpty()) {
+            resolvedPosters = thumbnails
+        } else if (!detail.covers.isNullOrEmpty()) {
+            resolvedPosters = detail.covers
         } else {
-            moviePoster = ""
+            resolvedPosters = emptyList()
         }
+
         val totalEpisode: Int
         if (detail.totalEpisode != null) {
             totalEpisode = detail.totalEpisode
         } else {
             totalEpisode = 0
         }
+
         return EpisodeEntity(
             id = episodeId,
             movieId = movieId,
-            movieTitle = movieTitle,
-            posterUrl = resolveEpisodePoster(segment, moviePoster, preferredLang),
+            movieNames = movieNameList,
+            posters = resolvedPosters,
             episodeNumber = (segment.episodeNumber ?: 0) + 1,
             totalEpisode = totalEpisode,
             url = segment.url,
             premium = segment.premium ?: false,
             rating = segment.rating?.toFloat(),
             viewCount = segment.viewCount ?: 0L,
-            subtitleUrl = resolveSubtitle(segment, preferredLang)
+            subtitleUrl = resolveSubtitleUrl(segment),
+            subtitles = segment.subtitles,
+            thumbnails = segment.thumbnails
         )
     }
 
-    // Ưu tiên thumbnail riêng của tập, nếu không có thì dùng poster của phim
-    private fun resolveEpisodePoster(segment: SegmentResponse, moviePoster: String, preferredLang: String): String {
-        val thumbnails = segment.thumbnails
-        if (thumbnails != null) {
-            val thumbnailValue = thumbnails.pickValue(preferredLang)
-            if (thumbnailValue.isNotBlank()) {
-                return thumbnailValue
-            }
+    // Chuyển đổi từ EpisodeEntity trong Room sang SegmentResponse cho Player UI
+    fun EpisodeEntity.toSegmentResponse(): SegmentResponse {
+        val ratingBigDecimal: java.math.BigDecimal?
+        if (rating != null) {
+            ratingBigDecimal = java.math.BigDecimal(rating.toString())
+        } else {
+            ratingBigDecimal = null
         }
-        return moviePoster
+        return SegmentResponse(
+            id = id,
+            legacyId = null,
+            episodeNumber = episodeNumber - 1,
+            url = url,
+            premium = premium,
+            rating = ratingBigDecimal,
+            viewCount = viewCount,
+            thumbnails = thumbnails,
+            subtitles = subtitles
+        )
     }
 
-    private fun resolveSubtitle(segment: SegmentResponse, preferredLang: String): String? {
-        val subtitles = segment.subtitles
-        if (subtitles == null) {
+    // Chuyển danh sách EpisodeEntity từ Room DB thành FilmDetailResponse cho PlayVideoActivity.
+    // Resolve tên/poster theo ngôn ngữ hiện tại khi build response.
+    fun buildFilmDetailFromEntities(
+        movieId: Long,
+        entities: List<EpisodeEntity>,
+        preferredLang: String
+    ): FilmDetailResponse? {
+        if (entities.isEmpty()) {
             return null
         }
-        return subtitles.pickValue(preferredLang)
+        val firstItem = entities[0]
+        val segmentList = mutableListOf<SegmentResponse>()
+        for (item in entities) {
+            segmentList.add(item.toSegmentResponse())
+        }
+        val total = firstItem.totalEpisode
+        val resolvedTitle = firstItem.movieNames.pickValue(preferredLang)
+        val resolvedPoster = firstItem.posters.pickValue(preferredLang)
+        return FilmDetailResponse(
+            id = movieId,
+            names = listOf(LocaleTextResponse(value = resolvedTitle)),
+            covers = listOf(LocaleTextResponse(value = resolvedPoster)),
+            totalEpisode = total,
+            episodes = segmentList
+        )
     }
 
-    // Map ngược MovieEntity (đọc từ Room) sang MovieCard để tái sử dụng adapter UI hiện có
-    fun MovieEntity.toMovieCard(isFavorite: Boolean = false): MovieCard {
+    // Map ngược MovieEntity (đọc từ Room) sang MovieCard để tái sử dụng adapter UI hiện có.
+    // Yêu cầu truyền lang để resolve tên/poster theo ngôn ngữ hiện tại.
+    fun MovieEntity.toMovieCard(lang: String, isFavorite: Boolean = false): MovieCard {
+        val resolvedTitle = names.pickValue(lang)
+        val resolvedPoster = covers.pickValue(lang)
         return MovieCard(
             id = id,
-            title = title,
-            posterUrl = posterUrl,
+            title = resolvedTitle,
+            posterUrl = resolvedPoster,
             rating = rating,
             viewCount = viewCount,
             badgeText = null,
             isFavorite = isFavorite
         )
+    }
+
+    // Lấy URL phụ đề của tập: subtitleUrl từ subtitles list (không cần lang vì đây là URL để ExoPlayer tự xử lý)
+    private fun resolveSubtitleUrl(segment: SegmentResponse): String? {
+        val subtitles = segment.subtitles
+        if (subtitles.isNullOrEmpty()) {
+            return null
+        }
+        // Lấy URL đầu tiên có giá trị
+        for (subtitle in subtitles) {
+            val value = subtitle.value
+            if (!value.isNullOrBlank()) {
+                return value
+            }
+        }
+        return null
     }
 }
