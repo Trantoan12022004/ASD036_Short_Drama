@@ -9,7 +9,7 @@
         android:layout_height="wrap_content"
         android:src="@drawable/ic_union"
         android:layout_marginEnd="4dp"/>
-    <TextView
+    <com.example.basekotlin.util.AlwaysMarqueeTextView
         android:id="@+id/title_section"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

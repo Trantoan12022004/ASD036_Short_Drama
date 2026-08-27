@@ -86,7 +86,7 @@
                 android:src="@drawable/ic_arrow_right2" />
 
             <!-- Tiêu đề -->
-            <TextView
+            <com.example.basekotlin.util.AlwaysMarqueeTextView
                 android:id="@+id/toolbarTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

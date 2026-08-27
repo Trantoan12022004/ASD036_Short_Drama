@@ -61,7 +61,7 @@
     <string name="oops_this_content_is_not_available">Ooops =(( This content isn’t available</string>
     <string name="age_restriction_description">It looks like you may not meet the minimum age requirement to view this content.\nWe appreciate your interest, but this content is only available to viewers who meet our age guidelines.\nIf you clicked the wrong option by accident, please go back and try again.</string>
     <string name="try_again">Try Again</string>
-    <string name="app_name_1">Short Drama</string>
+    <string name="app_name_1" translatable="false">Short Drama</string>
     <string name="cinemix">Cinemix</string>
     <string name="playlist">Playlist</string>
     <string name="tag_marriage">#Marriage</string>

@@ -19,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent"
         android:orientation="horizontal">
 
-        <TextView
+        <com.example.basekotlin.util.AlwaysMarqueeTextView
             android:id="@+id/tvRecently"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -33,7 +33,7 @@
             android:textColor="@color/white"
             android:text="@string/recently_watched"/>
 
-        <TextView
+        <com.example.basekotlin.util.AlwaysMarqueeTextView
             android:id="@+id/tvFavorite"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
