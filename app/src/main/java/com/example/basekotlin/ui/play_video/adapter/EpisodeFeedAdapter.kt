@@ -37,6 +37,7 @@ class EpisodeFeedAdapter(
 
     var onSubtitleCue: ((String) -> Unit)? = null
     var onVideoTap: (() -> Unit)? = null
+    var onVideoEnded: ((Int) -> Unit)? = null
 
     init {
         for (player in players) {
@@ -340,7 +341,7 @@ class EpisodeFeedAdapter(
         }
         if (!thumbnailUrl.isNullOrBlank()) {
             Glide.with(binding.ivThumbnail.context)
-                .load(thumbnailUrl)
+                .load(R.drawable.body_frame)
                 .into(binding.ivThumbnail)
         }
         if (!segment.url.isNullOrBlank()) {
@@ -469,10 +470,12 @@ class EpisodeFeedAdapter(
                     return
                 }
 
-                // Khi phát hết video → quay lại phát từ đầu (loop)
+                // Khi phát hết video → gọi callback thông báo cho Activity xử lý
                 if (playbackState == Player.STATE_ENDED) {
-                    player.seekTo(0)
-                    player.playWhenReady = true
+                    val callback = onVideoEnded
+                    if (callback != null) {
+                        callback(playingPosition)
+                    }
                     return
                 }
 

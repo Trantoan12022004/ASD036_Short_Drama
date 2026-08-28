@@ -52,13 +52,13 @@
                 android:textSize="16sp"
                 android:fontFamily="@font/inter_18pt_semibold" />
 
-            <RadioButton
+            <ImageView
                 android:id="@+id/rbEnglish"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:checked="false"
-                android:buttonTint="@color/radio_button_tint" />
+                android:background="@null"
+                android:src="@drawable/ic_radio_unchecked" />
         </LinearLayout>
         <TextView
             android:id="@+id/btn_done"

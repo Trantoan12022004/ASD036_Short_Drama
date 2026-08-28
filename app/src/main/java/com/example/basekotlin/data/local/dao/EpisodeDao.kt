@@ -30,15 +30,17 @@ interface EpisodeDao {
     @Query("SELECT * FROM episodes WHERE lastWatchedAt > 0 ORDER BY lastWatchedAt DESC")
     fun getRecentlyWatched(): Flow<List<EpisodeEntity>>
 
-    @Query("SELECT * FROM episodes WHERE isFavorite = 1 ORDER BY lastWatchedAt DESC, cachedAt DESC")
+    // Lấy danh sách tập yêu thích: sắp xếp theo thời điểm thêm yêu thích mới nhất lên đầu
+    @Query("SELECT * FROM episodes WHERE isFavorite = 1 ORDER BY favoritedAt DESC, lastWatchedAt DESC, cachedAt DESC")
     fun getFavoriteEpisodes(): Flow<List<EpisodeEntity>>
 
     // Danh sách id các tập đang được yêu thích - dùng để merge cờ isFavorite vào MovieCard ở màn Home
     @Query("SELECT id FROM episodes WHERE isFavorite = 1")
     fun getFavoriteEpisodeIds(): Flow<List<Long>>
 
-    @Query("UPDATE episodes SET isFavorite = :isFavorite WHERE id = :episodeId")
-    suspend fun updateFavorite(episodeId: Long, isFavorite: Boolean)
+    // Cập nhật cả cờ yêu thích và mốc thời gian yêu thích
+    @Query("UPDATE episodes SET isFavorite = :isFavorite, favoritedAt = :favoritedAt WHERE id = :episodeId")
+    suspend fun updateFavorite(episodeId: Long, isFavorite: Boolean, favoritedAt: Long)
 
     @Query("UPDATE episodes SET lastWatchedAt = :timestamp WHERE id = :episodeId")
     suspend fun updateLastWatchedAt(episodeId: Long, timestamp: Long)

@@ -140,8 +140,7 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.home.search.SearchActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:exported="false" />
         <activity
             android:name=".ui.home.movie_tag.MovieTagActivity"
             android:exported="false"

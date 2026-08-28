@@ -20,6 +20,8 @@ data class WatchedEpisode(
     val viewCount: Long,
     // Trạng thái yêu thích của tập phim này
     val isFavorite: Boolean = false,
+    // Thời điểm thêm vào yêu thích
+    val favoritedAt: Long = 0L,
     // Thời gian xem gần nhất để sắp xếp
     val lastWatchedAt: Long = System.currentTimeMillis()
 )

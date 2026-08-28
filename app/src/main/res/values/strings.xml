@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ShortDrama3</string>
+    <string name="app_name" translatable="false">ShortDrama3</string>
     <string name="english" translatable="false">English</string>
     <string name="french" translatable="false">French</string>
     <string name="portuguese" translatable="false">Portuguese</string>
@@ -117,14 +117,18 @@
     <string name="start_watching_something_to_make_this_list_full">Start watching something to make this list full</string>
     <string name="no_subtitles_available">This movie does not support subtitles</string>
     <string-array name="random_notifications">
-        <item>Choose from hundreds of clothing templates and start designing today.</item>
-        <item>Create unique T-shirts, hoodies, shirts, jackets, and pants with ease.</item>
-        <item>Add text, stickers, emojis, and drawings to personalize your design.</item>
-        <item>Use brushes, shapes, and colors to bring your creative ideas to life.</item>
-        <item>Edit your design anytime with Undo and Redo for maximum flexibility.</item>
-        <item>Explore the latest clothing templates and customize them your way.</item>
-        <item>Save your finished design in high quality and share it with friends.</item>
-        <item>Start creating stylish outfits with powerful and easy-to-use design tools.</item>
+        <item>Discover exciting short dramas and start watching anytime.</item>
+        <item>Explore trending short dramas and find your next favorite story.</item>
+        <item>New episodes are waiting for you. Start watching now.</item>
+        <item>Enjoy captivating stories with new dramas added regularly.</item>
+        <item>Continue watching your favorite dramas right where you left off.</item>
+        <item>Find romance, comedy, mystery, and more in our short drama collection.</item>
+        <item>Discover popular dramas loved by viewers around the world.</item>
+        <item>Take a break and enjoy a quick drama wherever you are.</item>
+        <item>Follow your favorite stories and never miss a new episode.</item>
+        <item>Looking for something new? Explore our latest short dramas today.</item>
+        <item>Watch bite-sized stories packed with romance, suspense, and surprises.</item>
+        <item>Your next favorite short drama could be just one tap away.</item>
     </string-array>
 
 

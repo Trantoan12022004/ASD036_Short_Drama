@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">ShortDrama3</string>
+
+    <string name="english" translatable="false">English</string>
+    <string name="french" translatable="false">French</string>
+    <string name="portuguese" translatable="false">Portuguese</string>
+    <string name="spanish" translatable="false">Spanish</string>
+    <string name="german" translatable="false">German</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="indonesia" translatable="false">Indonesia</string>
+    <string name="china" translatable="false">China</string>
+
+    <string name="Send_Email">Отправить электронное письмо</string>
+    <string name="There_is_no">Нет никакого</string>
+    <string name="feedback_failed">Обратная связь не удалась</string>
+    <string name="app_review_failed">Проверка приложения не удалась.</string>
+    <string name="thank_you">Спасибо</string>
+    <string name="rate_us">Оцените нас</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="this_action_may_contain_advertising">Данное действие может содержать рекламу.</string>
+    <string name="your_opinion_matter_to_us">Ваше мнение важно для нас.</string>
+    <string name="if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then">Если вам понравилась эта короткометражка ShortDrama3, не могли бы вы оценить нас в Google Play?</string>
+    <string name="language">Язык</string>
+    <string name="rate">Ставка</string>
+    <string name="share">Делиться</string>
+    <string name="privacy_policy">политика конфиденциальности</string>
+    <string name="next">Следующий</string>
+    <string name="quit">Выйти из приложения?</string>
+    <string name="cancel">Отмена</string>
+    <string name="continue_">Продолжать</string>
+    <string name="are_you_sure_want_to_quit_app">Вы уверены, что хотите выйти из приложения?</string>
+    <string name="please_choose_a_language">Пожалуйста, выберите язык.</string>
+    <string name="no_internet_connection">Нет подключения к интернету!</string>
+    <string name="title_intro_01">Огромная съемочная площадка</string>
+    <string name="title_intro_02">Новые короткие драматические отрывки на каждый день</string>
+    <string name="title_intro_03">Любимые шорты</string>
+    <string name="title_intro_04">Гладкая и высококачественная поверхность</string>
+    <string name="content_intro_01">Огромная коллекция фильмов, готовых к воспроизведению.</string>
+    <string name="content_intro_02">Короткометражные развлекательные ролики на каждый день.</string>
+    <string name="content_intro_03">Добавьте понравившийся вам короткометражный фильм в закладки.</string>
+    <string name="content_intro_04">Короткометражные фильмы высокого разрешения для вашего удовольствия.</string>
+    <string name="about">О</string>
+    <string name="feedback">Обратная связь</string>
+    <string name="settings">Настройки</string>
+    <string name="version">Версия:</string>
+    <string name="choose_language">Выберите язык</string>
+    <string name="please_select_a_language_to_continue">Пожалуйста, выберите язык, чтобы продолжить.</string>
+    <string name="permission_title">Разрешение</string>
+    <string name="permission_desc">Для работы приложения требуются следующие разрешения:</string>
+    <string name="permission_notification">Уведомление</string>
+    <string name="agree_and_continue">Согласен и продолжай</string>
+    <string name="permission_memory">доступ к памяти</string>
+    <string name="permission_write">Записать настройки</string>
+    <string name="welcome_back">Добро пожаловать</string>
+    <string name="welcome_desc">Мы рады снова видеть вас здесь. Давайте продолжим с того места, где вы остановились, и ваше путешествие продолжится!</string>
+    <string name="age_comfirm">Подтверждение возраста</string>
+    <string name="age_confirm">Подтверждение возраста</string>
+    <string name="are_you_old_enough">Вы достаточно взрослы?</string>
+    <string name="you_must_be_older_than_12_years_old_to_access_these_contents_please_confirm_your_age">Для доступа к этому контенту вам должно быть больше 12 лет. Пожалуйста, подтвердите свой возраст.</string>
+    <string name="i_m_not_12_yet">Мне ещё нет 12 лет.</string>
+    <string name="i_m_older_than_12">Мне больше 12 лет.</string>
+    <string name="age_restriction">Возрастное ограничение</string>
+    <string name="oops_this_content_is_not_available">Ой =(( Этот контент недоступен</string>
+    <string name="age_restriction_description">Похоже, вы не соответствуете минимальному возрастному ограничению для просмотра этого контента.\nМы ценим ваш интерес, но этот контент доступен только зрителям, отвечающим нашим возрастным ограничениям.\nЕсли вы случайно выбрали не тот вариант, пожалуйста, вернитесь и попробуйте снова.</string>
+    <string name="try_again">Попробуйте еще раз</string>
+    <string name="cinemix">Синемикс</string>
+    <string name="playlist">Плейлист</string>
+    <string name="tag_marriage">#Свадьба</string>
+    <string name="tag_forbidden_love">#ЗапретнаяЛюбовь</string>
+    <string name="tag_celebrity">#Знаменитость</string>
+    <string name="tag_destiny">#Судьба</string>
+    <string name="tag_betrayal">#Предательство</string>
+    <string name="tag_workplace_romance">#РомантикаНаРаботе</string>
+    <string name="tag_revenge">#Месть</string>
+    <string name="tag_fantasy">#Фантастика</string>
+    <string name="tag_sweet_love">#СладкаяЛюбовь</string>
+    <string name="tag_action">#Действие</string>
+    <string name="view">%1$sM</string>
+    <string name="tag_for_you">Для тебя</string>
+    <string name="btn_watch_now">Смотреть сейчас</string>
+    <string name="cd_favorite">Любимый</string>
+    <string name="cd_movie_poster">Постер к фильму</string>
+    <string name="search_hint">Поиск</string>
+    <string name="search_results">Результаты поиска</string>
+    <string name="no_results_found">Результаты не найдены</string>
+    <string name="search_error">Поиск не удался, пожалуйста, попробуйте еще раз.</string>
+    <string name="select_an_episode">Выберите эпизод</string>
+    <string name="select_language">Выберите язык</string>
+    <string name="done">Сделанный</string>
+    <string name="episode_locked">Эпизод заблокирован</string>
+    <string name="episode_index_format">Эпизод %1$d/%2$d</string>
+    <string name="subtitle_off">Выключенный</string>
+    <string name="hello_blank_fragment">Привет, пустой фрагмент</string>
+    <string name="see_all">Посмотреть все</string>
+    <string name="trending_now">Сейчас в тренде</string>
+    <string name="new_release">Новый релиз</string>
+    <string name="editor_s_choice">Выбор редакции</string>
+    <string name="chiikawa_the_nsecret_of_the_nmermaid_island">Чиикава: Тайна Острова Русалок</string>
+    <string name="play_now">Играть сейчас</string>
+    <string name="trending_searches">Популярные запросы</string>
+    <string name="favorite">Любимый</string>
+    <string name="language_not_supported">Язык не поддерживается</string>
+    <string name="recently_watched">Недавно просмотренные</string>
+    <string name="favorites">Избранное</string>
+    <string name="episode_progress">%1$d/%2$d</string>
+    <string name="no_recently_watched">Недавно не смотрел фильмы</string>
+    <string name="no_favorites">Любимых фильмов пока нет.</string>
+    <string name="spotlight">Драма в центре внимания</string>
+    <string name="no">Нет</string>
+    <string name="yes">Да</string>
+    <string name="vibes_with">Vibes With</string>
+    <string name="episode_format">Эпизод %1$d/%2$d</string>
+    <string name="there_is_no_show_with_the_name_you_are_looking_for_please_try_something_else">Сериала с нужным вам названием не существует. Пожалуйста, попробуйте что-нибудь другое :(((</string>
+    <string name="no_internet">Нет интернета</string>
+    <string name="no_internet_connection_available_due_to_network_or_service_issue_please_check_your_connection_and_reload_the_app">Отсутствует подключение к интернету из-за проблем с сетью или сервисом. Пожалуйста, проверьте подключение и перезагрузите приложение.</string>
+    <string name="search_result_not_found">Результаты поиска не найдены</string>
+    <string name="nothing_is_here">Здесь ничего нет</string>
+    <string name="start_watching_something_to_make_this_list_full">Начните смотреть что-нибудь, чтобы заполнить этот список.</string>
+    <string name="no_subtitles_available">Этот фильм не поддерживает субтитры.</string>
+</resources>

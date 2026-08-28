@@ -33,7 +33,7 @@ class LocalEpisodeRepository(context: Context) {
         return episodeDao.getEpisodeById(episodeId)
     }
 
-    // Lưu/cập nhật metadata 1 tập lấy từ API, LUÔN giữ nguyên isFavorite/lastWatchedAt cũ nếu tập đã
+    // Lưu/cập nhật metadata 1 tập lấy từ API, LUÔN giữ nguyên isFavorite/favoritedAt/lastWatchedAt cũ nếu tập đã
     // tồn tại, để việc đồng bộ lại catalog hoặc mở lại chi tiết phim không làm mất trạng thái người dùng
     suspend fun upsertEpisodeMetadata(newData: EpisodeEntity) {
         val existing = episodeDao.getEpisodeById(newData.id)
@@ -41,6 +41,7 @@ class LocalEpisodeRepository(context: Context) {
         if (existing != null) {
             merged = newData.copy(
                 isFavorite = existing.isFavorite,
+                favoritedAt = existing.favoritedAt,
                 lastWatchedAt = existing.lastWatchedAt
             )
         } else {
@@ -60,11 +61,18 @@ class LocalEpisodeRepository(context: Context) {
         episodeDao.updateLastWatchedAt(episodeId, System.currentTimeMillis())
     }
 
-    // Toggle yêu thích theo episodeId - dùng cho tab "Yêu thích" trong Playlist
+    // Toggle yêu thích theo episodeId - dùng cho tab "Yêu thích" trong Playlist và Player
     suspend fun toggleFavorite(episodeId: Long) {
         val existing = episodeDao.getEpisodeById(episodeId)
         if (existing != null) {
-            episodeDao.updateFavorite(episodeId, !existing.isFavorite)
+            val nextFavorite = !existing.isFavorite
+            val favoritedAt: Long
+            if (nextFavorite) {
+                favoritedAt = System.currentTimeMillis()
+            } else {
+                favoritedAt = 0L
+            }
+            episodeDao.updateFavorite(episodeId, nextFavorite, favoritedAt)
         }
     }
 
@@ -72,10 +80,21 @@ class LocalEpisodeRepository(context: Context) {
     // ngay từ Home trước khi kịp đồng bộ xong), tự tạo 1 row mới từ placeholder được truyền vào.
     suspend fun setFavorite(episodeId: Long, isFavorite: Boolean, placeholderIfMissing: EpisodeEntity) {
         val existing = episodeDao.getEpisodeById(episodeId)
-        if (existing != null) {
-            episodeDao.updateFavorite(episodeId, isFavorite)
+        val favoritedAt: Long
+        if (isFavorite) {
+            favoritedAt = System.currentTimeMillis()
         } else {
-            episodeDao.insertEpisode(placeholderIfMissing.copy(isFavorite = isFavorite))
+            favoritedAt = 0L
+        }
+        if (existing != null) {
+            episodeDao.updateFavorite(episodeId, isFavorite, favoritedAt)
+        } else {
+            episodeDao.insertEpisode(
+                placeholderIfMissing.copy(
+                    isFavorite = isFavorite,
+                    favoritedAt = favoritedAt
+                )
+            )
         }
     }
 }

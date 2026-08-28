@@ -146,7 +146,7 @@
         android:fontFamily="@font/outfit_semibold"
         android:layout_marginBottom="@dimen/_6sdp"
         android:text="@string/agree_and_continue"
-        android:textColor="#B79BFF"
+        android:textColor="#7B9DFF"
         android:textSize="@dimen/_16ssp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

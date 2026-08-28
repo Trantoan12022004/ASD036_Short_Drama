@@ -29,6 +29,8 @@ data class EpisodeEntity(
     val thumbnails: List<LocaleTextResponse>? = null,
     // Trạng thái yêu thích của tập phim này (tập 1 = trạng thái yêu thích của cả phim)
     val isFavorite: Boolean = false,
+    // Thời điểm tập này được thêm vào danh sách yêu thích để sắp xếp tập mới thêm lên đầu
+    val favoritedAt: Long = 0L,
     // Thời điểm tập này được tính là "đã xem" (đã phát > 10 giây). 0 = chưa từng xem đủ ngưỡng
     val lastWatchedAt: Long = 0L,
     val cachedAt: Long = System.currentTimeMillis()

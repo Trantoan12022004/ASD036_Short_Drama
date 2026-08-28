@@ -43,7 +43,7 @@ import kotlin.math.abs
 class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
 
     // Delay duration between automatic slides in milliseconds
-    private val autoScrollDelayMs: Long = 3500L
+    private val autoScrollDelayMs: Long = 8000L
 
     // Adapter for banner ViewPager2
     private lateinit var bannerAdapter: BannerAdapter

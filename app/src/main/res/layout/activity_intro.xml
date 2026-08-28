@@ -71,7 +71,7 @@
             android:paddingVertical="@dimen/_5sdp"
             android:paddingStart="@dimen/_12sdp"
             android:text="@string/next"
-            android:textColor="#B79BFF"
+            android:textColor="#7B9DFF"
             android:textSize="20sp" />
 
         <TextView

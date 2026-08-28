@@ -26,6 +26,7 @@ android {
         buildConfigField "String", "JAMENDO_CLIENT_ID", "\"${getJamendoClientId()}\""
     }
 
+
     bundle {
         density {
             enableSplit true

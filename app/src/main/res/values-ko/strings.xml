@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">ShortDrama3</string>
+
+    <string name="english" translatable="false">English</string>
+    <string name="french" translatable="false">French</string>
+    <string name="portuguese" translatable="false">Portuguese</string>
+    <string name="spanish" translatable="false">Spanish</string>
+    <string name="german" translatable="false">German</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="indonesia" translatable="false">Indonesia</string>
+    <string name="china" translatable="false">China</string>
+
+    <string name="Send_Email">이메일 보내기</string>
+    <string name="There_is_no">없습니다</string>
+    <string name="feedback_failed">피드백 실패</string>
+    <string name="app_review_failed">앱 검토 실패</string>
+    <string name="thank_you">감사합니다</string>
+    <string name="rate_us">평가해 주세요</string>
+    <string name="not_now">지금은 안 돼</string>
+    <string name="this_action_may_contain_advertising">이 작업에는 광고가 포함될 수 있습니다.</string>
+    <string name="your_opinion_matter_to_us">여러분의 의견은 저희에게 중요합니다.</string>
+    <string name="if_you_enjoy_this_know_your_device_would_you_mind_rating_us_on_the_google_play_then">이 ShortDrama3를 재미있게 보셨다면, 구글 플레이에서 별점을 남겨주시겠어요?</string>
+    <string name="language">언어</string>
+    <string name="rate">비율</string>
+    <string name="share">공유하다</string>
+    <string name="privacy_policy">개인정보 보호정책</string>
+    <string name="next">다음</string>
+    <string name="quit">앱을 종료하시겠습니까?</string>
+    <string name="cancel">취소</string>
+    <string name="continue_">계속하다</string>
+    <string name="are_you_sure_want_to_quit_app">앱을 종료하시겠습니까?</string>
+    <string name="please_choose_a_language">언어를 선택해 주세요.</string>
+    <string name="no_internet_connection">인터넷 연결이 안 돼요!</string>
+    <string name="title_intro_01">거대한 영화 세트장</string>
+    <string name="title_intro_02">새로운 일일 드라마 단편</string>
+    <string name="title_intro_03">좋아하는 반바지 보호제</string>
+    <string name="title_intro_04">매끄럽고 고품질</string>
+    <string name="content_intro_01">재생할 수 있는 방대한 영화 컬렉션</string>
+    <string name="content_intro_02">매일 즐길 수 있는 재미있는 짧은 영상들</string>
+    <string name="content_intro_03">마음에 드는 단편 영화를 즐겨찾기에 추가하세요.</string>
+    <string name="content_intro_04">고화질 단편 영화를 즐겨보세요</string>
+    <string name="about">에 대한</string>
+    <string name="feedback">피드백</string>
+    <string name="settings">설정</string>
+    <string name="version">버전: </string>
+    <string name="choose_language">언어를 선택하세요</string>
+    <string name="please_select_a_language_to_continue">계속하려면 언어를 선택하세요.</string>
+    <string name="permission_title">허가</string>
+    <string name="permission_desc">이 앱이 작동하려면 다음 권한이 필요합니다.</string>
+    <string name="permission_notification">공고</string>
+    <string name="agree_and_continue">동의하고 계속 진행하세요</string>
+    <string name="permission_memory">메모리 접근</string>
+    <string name="permission_write">설정 저장</string>
+    <string name="welcome_back">다시 오신 것을 환영합니다</string>
+    <string name="welcome_desc">다시 와주셔서 감사합니다. 이어서 이야기를 계속해 나가도록 하죠!</string>
+    <string name="age_comfirm">나이 확인</string>
+    <string name="age_confirm">나이 확인</string>
+    <string name="are_you_old_enough">당신은 나이가 충분히 되었나요?</string>
+    <string name="you_must_be_older_than_12_years_old_to_access_these_contents_please_confirm_your_age">이 콘텐츠를 이용하려면 만 12세 이상이어야 합니다. 나이를 확인해 주세요.</string>
+    <string name="i_m_not_12_yet">저는 아직 12살이 아니에요</string>
+    <string name="i_m_older_than_12">저는 12살보다 나이가 많아요.</string>
+    <string name="age_restriction">연령 제한</string>
+    <string name="oops_this_content_is_not_available">앗! =(( 이 콘텐츠를 사용할 수 없습니다.</string>
+    <string name="age_restriction_description">이 콘텐츠를 시청하기 위한 최소 연령 요건을 충족하지 못하시는 것 같습니다. 관심 가져주셔서 감사합니다만, 이 콘텐츠는 연령 제한을 충족하는 분들만 시청하실 수 있습니다. 실수로 잘못된 옵션을 클릭하셨다면, 뒤로 돌아가서 다시 시도해 주세요.</string>
+    <string name="try_again">다시 시도하세요</string>
+    <string name="cinemix">시네믹스</string>
+    <string name="playlist">재생 목록</string>
+    <string name="tag_marriage">#결혼</string>
+    <string name="tag_forbidden_love">#금지된사랑</string>
+    <string name="tag_celebrity">#유명 인사</string>
+    <string name="tag_destiny">#운명</string>
+    <string name="tag_betrayal">#배신</string>
+    <string name="tag_workplace_romance">#직장내연애</string>
+    <string name="tag_revenge">#복수</string>
+    <string name="tag_fantasy">#공상</string>
+    <string name="tag_sweet_love">#달콤한사랑</string>
+    <string name="tag_action">#행동</string>
+    <string name="view">%1$sM</string>
+    <string name="tag_for_you">당신을 위한</string>
+    <string name="btn_watch_now">지금 시청하세요</string>
+    <string name="cd_favorite">가장 좋아하는</string>
+    <string name="cd_movie_poster">영화 포스터</string>
+    <string name="search_hint">찾다</string>
+    <string name="search_results">검색 결과</string>
+    <string name="no_results_found">검색 결과가 없습니다.</string>
+    <string name="search_error">검색에 실패했습니다. 다시 시도해 주세요.</string>
+    <string name="select_an_episode">에피소드를 선택하세요</string>
+    <string name="select_language">언어를 선택하세요</string>
+    <string name="done">완료</string>
+    <string name="episode_locked">에피소드가 잠겨 있습니다</string>
+    <string name="episode_index_format">에피소드 %1$d/%2$d</string>
+    <string name="subtitle_off">끄다</string>
+    <string name="hello_blank_fragment">안녕하세요, 빈 조각입니다.</string>
+    <string name="see_all">모두 보기</string>
+    <string name="trending_now">지금 인기 급상승 중</string>
+    <string name="new_release">신규 출시</string>
+    <string name="editor_s_choice">에디터 추천</string>
+    <string name="chiikawa_the_nsecret_of_the_nmermaid_island">치이카와: 인어섬의 비밀</string>
+    <string name="play_now">지금 플레이하세요</string>
+    <string name="trending_searches">인기 검색어</string>
+    <string name="favorite">가장 좋아하는</string>
+    <string name="language_not_supported">지원되지 않는 언어입니다</string>
+    <string name="recently_watched">최근 시청한 콘텐츠</string>
+    <string name="favorites">즐겨찾기</string>
+    <string name="episode_progress">%1$d/%2$d</string>
+    <string name="no_recently_watched">최근 시청한 영화가 없습니다.</string>
+    <string name="no_favorites">아직 좋아하는 영화가 없어요</string>
+    <string name="spotlight">주목할 만한 드라마</string>
+    <string name="no">아니요</string>
+    <string name="yes">예</string>
+    <string name="vibes_with">바이브스 위드</string>
+    <string name="episode_format">에피소드 %1$d/%2$d</string>
+    <string name="there_is_no_show_with_the_name_you_are_looking_for_please_try_something_else">찾으시는 이름의 프로그램이 없습니다. 다른 프로그램을 검색해 보세요 :(((</string>
+    <string name="no_internet">인터넷 없음</string>
+    <string name="no_internet_connection_available_due_to_network_or_service_issue_please_check_your_connection_and_reload_the_app">네트워크 또는 서비스 문제로 인해 인터넷에 연결할 수 없습니다. 연결 상태를 확인하고 앱을 다시 로드하세요.</string>
+    <string name="search_result_not_found">검색 결과를 찾을 수 없습니다.</string>
+    <string name="nothing_is_here">여기에는 아무것도 없습니다</string>
+    <string name="start_watching_something_to_make_this_list_full">이 목록을 완성하기 위해 영상 시청을 시작해 보세요.</string>
+    <string name="no_subtitles_available">이 영화는 자막을 지원하지 않습니다.</string>
+</resources>

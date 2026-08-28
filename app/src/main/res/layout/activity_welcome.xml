@@ -87,7 +87,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/_6sdp"
         android:text="@string/continue_"
-        android:textColor="#B79BFF"
+        android:textColor="#7B9DFF"
         android:textSize="@dimen/_16ssp"
         android:fontFamily="@font/outfit_semibold"
         app:layout_constraintBottom_toBottomOf="parent"

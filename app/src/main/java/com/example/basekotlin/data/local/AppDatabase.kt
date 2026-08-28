@@ -13,11 +13,7 @@ import com.example.basekotlin.model.EpisodeEntity
 import com.example.basekotlin.model.MovieCategoryCrossRef
 import com.example.basekotlin.model.MovieEntity
 
-// Nâng version lên 7 vì thay đổi schema của 3 bảng:
-// - movies: title/posterUrl → names/covers (List<LocaleTextResponse>)
-// - episodes: movieTitle/posterUrl → movieNames/posters (List<LocaleTextResponse>)
-// - categories: name → translations (List<LocaleTextResponse>)
-// fallbackToDestructiveMigration() sẽ xóa cache cũ, app tự sync lại từ API.
+// Nâng version lên 8 vì thêm trường favoritedAt vào bảng episodes để sắp xếp danh sách yêu thích
 @Database(
     entities = [
         CategoryEntity::class,
@@ -25,7 +21,7 @@ import com.example.basekotlin.model.MovieEntity
         MovieCategoryCrossRef::class,
         EpisodeEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

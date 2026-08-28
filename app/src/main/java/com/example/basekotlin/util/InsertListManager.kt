@@ -15,9 +15,10 @@ object InsertListManager {
         listLanguage.add(LanguageModel("Spanish", "es", R.drawable.ic_lang_es, false))
         listLanguage.add(LanguageModel("French", "fr", R.drawable.ic_lang_fr, false))
         listLanguage.add(LanguageModel("German", "de", R.drawable.ic_lang_de, false))
-        listLanguage.add(LanguageModel("Indonesian", "in", R.drawable.ic_lang_in, false))
+        listLanguage.add(LanguageModel("Korean", "ko", R.drawable.ic_lang_ko, false))
         listLanguage.add(LanguageModel("Portuguese", "pt", R.drawable.ic_lang_pt, false))
-        listLanguage.add(LanguageModel("Chinese", "zh", R.drawable.ic_lang_zh, false))
+        listLanguage.add(LanguageModel("Japanese", "ja", R.drawable.ic_lang_jp, false))
+        listLanguage.add(LanguageModel("Russian", "ru", R.drawable.ic_lang_ru, false))
 
         val deviceLanguageCode = Locale.getDefault().language
         val previousLanguageCode = SystemUtil.getPreLanguage(context)

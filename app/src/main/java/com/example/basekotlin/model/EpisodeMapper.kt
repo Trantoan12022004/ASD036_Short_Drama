@@ -12,6 +12,7 @@ fun EpisodeEntity.toWatchedEpisode(lang: String): WatchedEpisode {
         totalEpisode = totalEpisode,
         viewCount = viewCount,
         isFavorite = isFavorite,
+        favoritedAt = favoritedAt,
         lastWatchedAt = lastWatchedAt
     )
 }

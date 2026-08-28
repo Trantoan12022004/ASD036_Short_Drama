@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
+import com.example.basekotlin.ads.IsNetWork
 import com.example.basekotlin.api.FilmDetailResponse
 import com.example.basekotlin.api.SegmentResponse
 import com.example.basekotlin.base.BaseActivity
@@ -34,6 +35,7 @@ import com.example.basekotlin.base.visible
 import com.example.basekotlin.databinding.ActivityPlayVideoBinding
 import com.example.basekotlin.dialog.SelectLanguage
 import com.example.basekotlin.ui.home.MainViewModel
+import com.example.basekotlin.ui.home.no_internet.NoInternetActivity
 import com.example.basekotlin.ui.play_video.adapter.EpisodeFeedAdapter
 import com.example.basekotlin.ui.play_video.adapter.EpisodeNumberAdapter
 import com.example.basekotlin.ui.play_video.model.PlayVideoMapper
@@ -61,6 +63,12 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
     private val playPauseIconHandler = Handler(Looper.getMainLooper())
     private val hidePlayPauseRunnable = Runnable {
         binding.ivCenterPlay.gone()
+    }
+
+    // Quản lý tự động ẩn glassToolbar và bottomOverlay sau 7s khi phát video
+    private val overlayHideHandler = Handler(Looper.getMainLooper())
+    private val hideOverlayRunnable = Runnable {
+        hideControlsOverlay()
     }
 
     // Pool 3 ExoPlayer dùng chung cho feed video
@@ -161,21 +169,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
 
         episodeNumberAdapter.onEpisodeClick = { item ->
             closeAllOptionGroups()
-            binding.rvEpisodes.scrollToPosition(item.number)
-            currentSnapPosition = item.number
-            viewModel.setCurrentEpisodeIndex(item.number)
-            episodeNumberAdapter.currentIndex = item.number
-            updateEpisodeInfoText(item.number)
-            updateFavoriteIcon()
-            hideCenterPlayIcon()
-            // Đợi RecyclerView bind ô tập rồi mới play, lúc đó mới hiện được vòng xoay
-            binding.rvEpisodes.post {
-                if (isDestroyed || isFinishing) {
-                    return@post
-                }
-                feedAdapter.playAt(item.number)
-                applyAllPlaybackSettings()
-            }
+            playEpisode(item.number, smoothScroll = false)
         }
     }
 
@@ -211,7 +205,10 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
             updateSubtitleOverlay(cueText)
         }
         feedAdapter.onVideoTap = {
-            togglePlayPause()
+            onVideoTapAction()
+        }
+        feedAdapter.onVideoEnded = { position ->
+            handleVideoEnded(position)
         }
     }
 
@@ -239,6 +236,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
                             updateEpisodeInfoText(position)
                             updateFavoriteIcon()
                             hideCenterPlayIcon()
+                            showControlsOverlay()
                         }
                     }
                 }
@@ -342,6 +340,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
                 }
                 feedAdapter.playAt(targetPosition)
                 applyAllPlaybackSettings()
+                showControlsOverlay()
             }
         } else {
             // Khi API cập nhật thêm các tập mới về trong lúc đang xem:
@@ -372,6 +371,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
     }
 
     private fun openOptionGroup(group: View) {
+        cancelHideControlsOverlay()
         binding.groupSpeedOptions.visibility = View.GONE
         binding.groupQualityOptions.visibility = View.GONE
 
@@ -410,6 +410,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         binding.bottomEpisode.visibility = View.GONE
         binding.bottomOverlay.visibility = View.VISIBLE
         binding.groupEpisodeInfo.visible()
+        scheduleHideControlsOverlay()
     }
 
     private fun setupSpeedOptionClicks() {
@@ -733,6 +734,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {
                 isUserSeeking = true
+                cancelHideControlsOverlay()
             }
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
@@ -745,6 +747,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
                     }
                 }
                 isUserSeeking = false
+                scheduleHideControlsOverlay()
             }
         })
     }
@@ -847,6 +850,65 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
     }
 
+    /**
+     * Xử lý sự kiện khi tap vào màn hình video
+     */
+    private fun onVideoTapAction() {
+        val isEpisodePanelOpen = binding.bottomEpisode.visibility == View.VISIBLE
+        val isSpeedPanelOpen = binding.groupSpeedOptions.visibility == View.VISIBLE
+        val isQualityPanelOpen = binding.groupQualityOptions.visibility == View.VISIBLE
+        if (isEpisodePanelOpen || isSpeedPanelOpen || isQualityPanelOpen) {
+            closeAllOptionGroups()
+            return
+        }
+
+        val isToolbarHidden = binding.glassToolbar.visibility != View.VISIBLE
+        val isOverlayHidden = binding.bottomOverlay.visibility != View.VISIBLE
+        if (isToolbarHidden || isOverlayHidden) {
+            // Nếu toolbar/overlay đang ẩn, hiện lại và đếm ngược 7s để tự ẩn
+            showControlsOverlay()
+            return
+        }
+
+        // Nếu toolbar/overlay đang hiện thì thực hiện Play/Pause
+        togglePlayPause()
+    }
+
+    // Hiển thị toolbar và bottomOverlay, đồng thời đặt lịch tự động ẩn sau 7s nếu video đang phát
+    private fun showControlsOverlay() {
+        binding.glassToolbar.visible()
+        binding.bottomOverlay.visible()
+        scheduleHideControlsOverlay()
+    }
+
+    // Ẩn toolbar và bottomOverlay
+    private fun hideControlsOverlay() {
+        val isEpisodeOpen = binding.bottomEpisode.visibility == View.VISIBLE
+        val isSpeedOpen = binding.groupSpeedOptions.visibility == View.VISIBLE
+        val isQualityOpen = binding.groupQualityOptions.visibility == View.VISIBLE
+        if (isEpisodeOpen || isSpeedOpen || isQualityOpen || isUserSeeking) {
+            return
+        }
+        binding.glassToolbar.gone()
+        binding.bottomOverlay.gone()
+    }
+
+    // Đặt lịch ẩn sau 7s nếu video đang phát
+    private fun scheduleHideControlsOverlay() {
+        cancelHideControlsOverlay()
+        val currentPlayer = getCurrentPlayer()
+        if (currentPlayer != null) {
+            if (currentPlayer.playWhenReady) {
+                overlayHideHandler.postDelayed(hideOverlayRunnable, 7000L)
+            }
+        }
+    }
+
+    // Hủy lịch ẩn
+    private fun cancelHideControlsOverlay() {
+        overlayHideHandler.removeCallbacks(hideOverlayRunnable)
+    }
+
     private fun togglePlayPause() {
         // Đang mở panel chọn tập / tốc độ / chất lượng thì tap video chỉ đóng panel
         val isEpisodePanelOpen = binding.bottomEpisode.visibility == View.VISIBLE
@@ -868,17 +930,82 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
 
         if (currentPlayer.playWhenReady) {
+            // Tạm dừng video: Hiện lại toolbar, bottomOverlay và hủy lịch tự ẩn
             currentPlayer.playWhenReady = false
             binding.ivCenterPlay.visible()
             binding.ivPausePlay.setImageResource(R.drawable.ic_play)
+            binding.glassToolbar.visible()
+            binding.bottomOverlay.visible()
+            cancelHideControlsOverlay()
         } else {
+            // Tiếp tục phát: Nếu video đã kết thúc thì seek về đầu
+            if (currentPlayer.playbackState == androidx.media3.common.Player.STATE_ENDED) {
+                currentPlayer.seekTo(0)
+            }
             currentPlayer.playWhenReady = true
             binding.ivPausePlay.setImageResource(R.drawable.ic_pause)
             // Hiển thị icon
             binding.ivCenterPlay.visible()
             // Tự động ẩn sau khoảng thời gian quy định
             playPauseIconHandler.postDelayed(hidePlayPauseRunnable, 600L)
-//            hideCenterPlayIcon()
+            scheduleHideControlsOverlay()
+        }
+    }
+
+    /**
+     * Xử lý sự kiện khi video của một tập phát xong
+     */
+    private fun handleVideoEnded(position: Int) {
+        val totalEpisodes = feedAdapter.itemCount
+        val nextPosition = position + 1
+
+        if (nextPosition < totalEpisodes) {
+            // Chưa phải tập cuối cùng: Tự động nhảy sang tập kế tiếp
+            playEpisode(nextPosition, smoothScroll = true)
+        } else {
+            // Là tập cuối cùng (ví dụ 50/50): Tạm dừng video và hiển thị icon Play
+            val currentPlayer = getCurrentPlayer()
+            if (currentPlayer != null) {
+                currentPlayer.seekTo(0)
+                currentPlayer.playWhenReady = false
+            }
+            binding.ivCenterPlay.visible()
+            binding.ivPausePlay.setImageResource(R.drawable.ic_play)
+            binding.seekBar.progress = 0
+            binding.tvCurrentTime.text = formatTime(0)
+            binding.glassToolbar.visible()
+            binding.bottomOverlay.visible()
+            cancelHideControlsOverlay()
+        }
+    }
+
+    /**
+     * Chuyển đến tập chỉ định và bắt đầu phát video
+     */
+    private fun playEpisode(position: Int, smoothScroll: Boolean = false) {
+        if (position < 0 || position >= feedAdapter.itemCount) {
+            return
+        }
+        if (smoothScroll) {
+            binding.rvEpisodes.smoothScrollToPosition(position)
+        } else {
+            binding.rvEpisodes.scrollToPosition(position)
+        }
+        currentSnapPosition = position
+        viewModel.setCurrentEpisodeIndex(position)
+        episodeNumberAdapter.currentIndex = position
+        updateEpisodeInfoText(position)
+        updateFavoriteIcon()
+        hideCenterPlayIcon()
+
+        // Đợi RecyclerView cập nhật layout rồi mới phát video
+        binding.rvEpisodes.post {
+            if (isDestroyed || isFinishing) {
+                return@post
+            }
+            feedAdapter.playAt(position)
+            applyAllPlaybackSettings()
+            showControlsOverlay()
         }
     }
 
@@ -889,6 +1016,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
     override fun onResume() {
         super.onResume()
         progressHandler.post(progressRunnable)
+        checkInternetConnection()
 
         // Re-attach player vào holder và đồng bộ thumbnail sau khi vào lại Activity
         // Adapter đã pause toàn bộ trong onPause → giữ trạng thái pause, user bấm mới phát
@@ -902,8 +1030,20 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
     }
 
+    /**
+     * Kiểm tra trạng thái mạng, nếu không có mạng thì mở NoInternetActivity
+     */
+    private fun checkInternetConnection() {
+        val isConnected = IsNetWork.haveNetworkConnection(this)
+        if (!isConnected) {
+            // Chuyển sang màn hình NoInternetActivity
+            startNextActivity(NoInternetActivity::class.java, null)
+        }
+    }
+
     override fun onPause() {
         super.onPause()
+        cancelHideControlsOverlay()
         // Dừng tất cả player khi thoát khỏi màn hình
         feedAdapter.pauseAll()
         // Hiển thị icon play để user biết video đang bị pause
@@ -914,6 +1054,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
 
     override fun onDestroy() {
         super.onDestroy()
+        cancelHideControlsOverlay()
         progressHandler.removeCallbacks(progressRunnable)
         feedAdapter.releaseAll()
     }
