@@ -27,17 +27,11 @@
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <!-- Nút play ở giữa màn hình, hiện khi video đang pause -->
-    <com.example.liquidglass.LiquidGlassView
+    <FrameLayout
         android:id="@+id/ivCenterPlay"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:cornerRadius="100dp"
-        app:glassMaterial="clear"
-        app:refractionHeight="50dp"
-        app:bevelWidth="10dp"
-        app:dispersionStrength="0"
-        app:sensorHighlight="true"
-        app:adaptiveTint="true"
+        android:background="@drawable/bg_glass_circle"
         android:visibility="visible"
         android:contentDescription="@null"
         app:layout_constraintTop_toTopOf="parent"
@@ -51,24 +45,18 @@
             android:layout_height="wrap_content"
             android:padding="12dp"
             android:src="@drawable/ic_play" />
-    </com.example.liquidglass.LiquidGlassView>
+    </FrameLayout>
 
-    <com.example.liquidglass.LiquidGlassView
+    <FrameLayout
         android:id="@+id/glassToolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:padding="8dp"
+        android:background="@drawable/bg_glass_32"
         android:layout_margin="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:cornerRadius="32dp"
-        app:glassMaterial="clear"
-        app:refractionHeight="50dp"
-        app:bevelWidth="10dp"
-        app:dispersionStrength="0"
-        app:sensorHighlight="true"
-        app:adaptiveTint="true">
+        app:layout_constraintTop_toTopOf="parent">
 
         <!-- Nội dung bên trong thanh công cụ -->
         <LinearLayout
@@ -108,24 +96,18 @@
 
         </LinearLayout>
 
-    </com.example.liquidglass.LiquidGlassView>
+    </FrameLayout>
 
-    <com.example.liquidglass.LiquidGlassView
+    <FrameLayout
         android:id="@+id/bottomOverlay"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:visibility="visible"
+        android:background="@drawable/bg_glass_16_clear"
         android:layout_margin="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:cornerRadius="16dp"
-        app:glassMaterial="clear"
-        app:refractionHeight="50dp"
-        app:bevelWidth="10dp"
-        app:dispersionStrength="0"
-        app:sensorHighlight="true"
-        app:adaptiveTint="true">
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -380,24 +362,18 @@
 
         </LinearLayout>
 
-    </com.example.liquidglass.LiquidGlassView>
+    </FrameLayout>
 
-    <com.example.liquidglass.LiquidGlassView
+    <FrameLayout
         android:id="@+id/subTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="visible"
+        android:background="@drawable/bg_glass_16_clear"
         android:layout_margin="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/bottomOverlay"
-        app:cornerRadius="16dp"
-        app:glassMaterial="clear"
-        app:refractionHeight="50dp"
-        app:bevelWidth="10dp"
-        app:dispersionStrength="0"
-        app:sensorHighlight="true"
-        app:adaptiveTint="true">
+        app:layout_constraintBottom_toTopOf="@id/bottomOverlay">
         <TextView
             android:id="@+id/tv_sub"
             android:layout_width="wrap_content"
@@ -407,25 +383,19 @@
             android:padding="4dp"
             android:textColor="@color/white"
             android:fontFamily="@font/inter_18pt_medium" />
-    </com.example.liquidglass.LiquidGlassView>
-    <com.example.liquidglass.LiquidGlassView
+    </FrameLayout>
+    <FrameLayout
         android:id="@+id/bottomEpisode"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_glass_16_regular"
         android:layout_margin="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constrainedHeight="true"
         app:layout_constraintHeight_max="280dp"
-        android:visibility="gone"
-        app:cornerRadius="16dp"
-        app:glassMaterial="regular"
-        app:refractionHeight="45dp"
-        app:bevelWidth="10dp"
-        app:dispersionStrength="0.06"
-        app:sensorHighlight="true"
-        app:adaptiveTint="true">
+        android:visibility="gone">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -449,9 +419,5 @@
                 tools:listitem="@layout/item_number"
                 app:spanCount="6" />
         </LinearLayout>
-
-
-    </com.example.liquidglass.LiquidGlassView>
-
-
+    </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

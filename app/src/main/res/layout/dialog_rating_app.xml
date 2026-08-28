@@ -52,7 +52,8 @@
             android:layout_marginTop="@dimen/_12sdp"
             android:numStars="5"
             android:progressTint="#FFF732"
-            android:rating="5"
+            android:rating="3"
+            android:progressBackgroundTint="#4DFFF732"
             android:secondaryProgressTint="#FFF732"
             android:stepSize="1"
             tools:ignore="UnusedAttribute" />

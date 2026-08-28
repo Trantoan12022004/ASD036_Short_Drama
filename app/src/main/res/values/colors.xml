@@ -25,4 +25,8 @@
     <color name="primary_5">#050C1A</color>
     <color name="primary_0">#000000</color>
 
+    <color name="glass_bg_clear">#40000000</color>
+    <color name="glass_bg_regular">#66000000</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+
 </resources>
