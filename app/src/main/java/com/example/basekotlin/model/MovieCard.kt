@@ -11,5 +11,5 @@ data class MovieCard(
     val viewCount: Long,
     val badgeText: String?,
     val watchTimeMs: Long = 0L,
-    val isFavorite: Boolean = false,
+    var isFavorite: Boolean = false,
 )

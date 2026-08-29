@@ -59,6 +59,9 @@ class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
     // Flag indicating whether auto-scroll is actively running
     private var isAutoScrollRunning: Boolean = false
 
+    // Flag indicating whether banner ViewPager position is initialized
+    private var isBannerPositionInitialized: Boolean = false
+
     // Runnable task executed on each auto-scroll tick
     private val autoScrollRunnable: Runnable = object : Runnable {
         override fun run() {
@@ -156,27 +159,30 @@ class CinemixFragment : BaseFragment<FragmentCinemixBinding>() {
                         if (movieCards.isNotEmpty()) {
                             bannerAdapter.addListData(movieCards.toMutableList())
                             trendingAdapter.addListData(movieCards.toMutableList())
-                            // Set vị trí bắt đầu ở giữa để scroll 2 chiều
-                            val listSize = movieCards.size
-                            val halfMax = Int.MAX_VALUE / 2
-                            val remainder = halfMax % listSize
-                            val startPosition = halfMax - remainder
-                            binding.vpBanner.setCurrentItem(startPosition, false)
-                            // 3. Lấy phần tử đầu tiên gán vào movieBest
-                            val firstMovie = movieCards.first()
 
-                            // Load ảnh vào ivCardView qua Glide (thay firstMovie.imageUrl bằng thuộc tính link ảnh tương ứng trong model)
-                            Glide.with(requireContext()) // hoặc requireContext() / itemView.context nếu ở Fragment/Adapter
-                                .load(firstMovie.posterUrl) // hoặc firstMovie.imageUrl / firstMovie.backdropUrl
-                                .placeholder(R.drawable.bg_skeleton) // Ảnh chờ nếu có
-                                .into(binding.movieBest.ivCardMovie)
-                            binding.movieBest.root.tap {
-                                val bundle = Bundle().apply {
-                                    putLong("EXTRA_MOVIE_ID", firstMovie.id)
-                                    putString("EXTRA_MOVIE_TITLE", firstMovie.title)
-                                    putString("EXTRA_MOVIE_POSTER", firstMovie.posterUrl)
+                            // Chỉ căn giữa vị trí ở lần khởi tạo đầu tiên, không reset lại khi DB update
+                            if (!isBannerPositionInitialized) {
+                                val listSize = movieCards.size
+                                val halfMax = Int.MAX_VALUE / 2
+                                val remainder = halfMax % listSize
+                                val startPosition = halfMax - remainder
+                                binding.vpBanner.setCurrentItem(startPosition, false)
+                                isBannerPositionInitialized = true
+
+                                // Load ảnh movie best lần đầu
+                                val firstMovie = movieCards.first()
+                                Glide.with(requireContext())
+                                    .load(firstMovie.posterUrl)
+                                    .placeholder(R.drawable.bg_skeleton)
+                                    .into(binding.movieBest.ivCardMovie)
+                                binding.movieBest.root.tap {
+                                    val bundle = Bundle().apply {
+                                        putLong("EXTRA_MOVIE_ID", firstMovie.id)
+                                        putString("EXTRA_MOVIE_TITLE", firstMovie.title)
+                                        putString("EXTRA_MOVIE_POSTER", firstMovie.posterUrl)
+                                    }
+                                    startNextActivity(PlayVideoActivity::class.java, bundle)
                                 }
-                                startNextActivity(PlayVideoActivity::class.java, bundle)
                             }
                         }
                     }

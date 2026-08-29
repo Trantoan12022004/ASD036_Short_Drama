@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="12dp"
-            android:src="@drawable/ic_play" />
+            android:src="@drawable/play_arrow1" />
     </FrameLayout>
 
     <FrameLayout

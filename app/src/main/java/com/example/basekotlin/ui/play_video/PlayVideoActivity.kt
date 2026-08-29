@@ -1,5 +1,8 @@
 package com.example.basekotlin.ui.play_video
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -57,6 +60,8 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
 
     private var moviePoster: String = ""
     private var movieTitle: String = ""
+    // Callback theo dõi trạng thái kết nối mạng theo thời gian thực
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
 
     // Quản lý hiển thị icon Play/Pause ở giữa màn hình
@@ -91,7 +96,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
     private var isUserSeeking = false
 
     // Ngưỡng thời gian phát để tính 1 tập là "đã xem gần đây"
-    private val recentlyWatchedThresholdMs: Long = 10_000L
+    private val recentlyWatchedThresholdMs: Long = 3_000L
     // Vị trí tập đang được theo dõi thời gian xem trong phiên hiện tại
     private var trackedEpisodePosition: Int = -1
     // Đánh dấu tập tại trackedEpisodePosition đã được ghi "đã xem" trong phiên hiện tại chưa
@@ -113,6 +118,12 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
             moviePoster = bundle.getString("EXTRA_MOVIE_POSTER", "")
             movieTitle = bundle.getString("EXTRA_MOVIE_TITLE", "")
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Đăng ký lắng nghe sự kiện mạng thời gian thực
+        registerNetworkCallback()
     }
 
     override fun initView() {
@@ -774,7 +785,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         binding.tvTotalTime.text = formatTime(duration)
     }
 
-    // Kiểm tra tập đang phát đã vượt ngưỡng "đã xem" (10 giây) hay chưa, nếu có thì đánh dấu 1 lần
+    // Kiểm tra tập đang phát đã vượt ngưỡng "đã xem" (3 giây) hay chưa, nếu có thì đánh dấu 1 lần
     // duy nhất cho mỗi lượt xem (không ghi DB liên tục mỗi tick 500ms của progressRunnable)
     private fun checkRecentlyWatchedThreshold() {
         if (trackedEpisodePosition != currentSnapPosition) {
@@ -933,7 +944,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
             // Tạm dừng video: Hiện lại toolbar, bottomOverlay và hủy lịch tự ẩn
             currentPlayer.playWhenReady = false
             binding.ivCenterPlay.visible()
-            binding.ivPausePlay.setImageResource(R.drawable.ic_play)
+            binding.ivPausePlay.setImageResource(R.drawable.play_arrow1)
             binding.glassToolbar.visible()
             binding.bottomOverlay.visible()
             cancelHideControlsOverlay()
@@ -970,7 +981,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
                 currentPlayer.playWhenReady = false
             }
             binding.ivCenterPlay.visible()
-            binding.ivPausePlay.setImageResource(R.drawable.ic_play)
+            binding.ivPausePlay.setImageResource(R.drawable.play_arrow1)
             binding.seekBar.progress = 0
             binding.tvCurrentTime.text = formatTime(0)
             binding.glassToolbar.visible()
@@ -1013,13 +1024,18 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         binding.ivCenterPlay.gone()
     }
 
+
+    override fun onStop() {
+        super.onStop()
+        // Hủy đăng ký lắng nghe mạng khi màn hình không còn hiển thị
+        unregisterNetworkCallback()
+    }
+
     override fun onResume() {
         super.onResume()
         progressHandler.post(progressRunnable)
+        // Kiểm tra kết nối mạng khi quay lại màn hình
         checkInternetConnection()
-
-        // Re-attach player vào holder và đồng bộ thumbnail sau khi vào lại Activity
-        // Adapter đã pause toàn bộ trong onPause → giữ trạng thái pause, user bấm mới phát
         if (feedAdapter.hasData()) {
             binding.rvEpisodes.post {
                 if (isDestroyed || isFinishing) {
@@ -1030,6 +1046,60 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         }
     }
 
+    /**
+     * Đăng ký NetworkCallback để phát hiện mất mạng ngay trong lúc đang phát video
+     */
+    private fun registerNetworkCallback() {
+        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+        if (connectivityManager == null) {
+            return
+        }
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onLost(network: Network) {
+                super.onLost(network)
+                handleNetworkLost()
+            }
+            override fun onUnavailable() {
+                super.onUnavailable()
+                handleNetworkLost()
+            }
+        }
+        networkCallback = callback
+        try {
+            connectivityManager.registerDefaultNetworkCallback(callback)
+        } catch (exception: Exception) {
+            // Xử lý ngoại lệ nếu thiết bị không hỗ trợ hoặc lỗi đăng ký
+        }
+    }
+    /**
+     * Xử lý khi mất mạng: chuyển sang NoInternetActivity ngay lập tức
+     */
+    private fun handleNetworkLost() {
+        val isConnected = IsNetWork.haveNetworkConnection(this@PlayVideoActivity)
+        if (!isConnected) {
+            runOnUiThread {
+                val isActivityAlive = !isFinishing && !isDestroyed
+                if (isActivityAlive) {
+                    startNextActivity(NoInternetActivity::class.java, null)
+                }
+            }
+        }
+    }
+    /**
+     * Hủy đăng ký callback mạng an toàn
+     */
+    private fun unregisterNetworkCallback() {
+        val callback = networkCallback
+        if (callback != null) {
+            val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            try {
+                connectivityManager?.unregisterNetworkCallback(callback)
+            } catch (exception: Exception) {
+                // Tránh crash khi callback chưa được đăng ký
+            }
+            networkCallback = null
+        }
+    }
     /**
      * Kiểm tra trạng thái mạng, nếu không có mạng thì mở NoInternetActivity
      */
@@ -1048,7 +1118,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         feedAdapter.pauseAll()
         // Hiển thị icon play để user biết video đang bị pause
         binding.ivCenterPlay.visible()
-        binding.ivPausePlay.setImageResource(R.drawable.ic_play)
+        binding.ivPausePlay.setImageResource(R.drawable.play_arrow1)
         progressHandler.removeCallbacks(progressRunnable)
     }
 

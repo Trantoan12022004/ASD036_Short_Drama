@@ -2,12 +2,13 @@ package com.example.basekotlin.ui.home.adapter
 
 import android.animation.AnimatorInflater
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.viewbinding.ViewBinding
 import com.bumptech.glide.Glide
 import com.example.basekotlin.R
 import com.example.basekotlin.base.BaseAdapter
-import com.example.basekotlin.base.tap
 import com.example.basekotlin.databinding.ItemTrendingExpandBinding
 import com.example.basekotlin.databinding.ItemTrendingExpandSkeletonBinding
 import com.example.basekotlin.model.MovieCard
@@ -28,6 +29,7 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
     companion object {
         const val VIEW_TYPE_SKELETON = 0
         const val VIEW_TYPE_DATA = 1
+        const val PAYLOAD_FAVORITE = "PAYLOAD_FAVORITE"
     }
 
     override fun setBinding(
@@ -45,10 +47,18 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
     }
 
     override fun addListData(newList: MutableList<MovieCard>) {
-        listData.clear()
-        listData.addAll(newList)
-        isLoading = false
-        notifyDataSetChanged()
+        if (listData.isEmpty() || isLoading) {
+            // Lần đầu load dữ liệu hoặc chuyển từ skeleton sang data thật
+            listData.clear()
+            listData.addAll(newList)
+            isLoading = false
+            notifyDataSetChanged()
+        } else {
+            // Cập nhật ngầm dữ liệu để tránh reload toàn bộ Glide ảnh poster
+            listData.clear()
+            listData.addAll(newList)
+            notifyItemRangeChanged(0, itemCount, PAYLOAD_FAVORITE)
+        }
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -72,6 +82,26 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
             itemCount = 0
         }
         return itemCount
+    }
+
+    override fun onBindViewHolder(
+        holder: ViewHolder,
+        position: Int,
+        payloads: MutableList<Any>
+    ) {
+        // Nếu có payload yêu cầu cập nhật favorite và đang không ở chế độ skeleton
+        if (payloads.isNotEmpty() && !isLoading && listData.isNotEmpty()) {
+            val listSize = listData.size
+            val actualPosition = position % listSize
+            val item = listData[actualPosition]
+            val binding = holder.binding
+            if (binding is ItemTrendingExpandBinding) {
+                // Chỉ cập nhật lại icon favorite mà không reload poster Glide
+                updateFavoriteIcon(binding.btnFavorite, item.isFavorite)
+                return
+            }
+        }
+        super.onBindViewHolder(holder, position, payloads)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
@@ -113,13 +143,7 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
         binding.tvRating.text = ratingText
 
         // Bind icon yêu thích
-        val favoriteIcon: Int
-        if (item.isFavorite) {
-            favoriteIcon = R.drawable.ic_favorite_select
-        } else {
-            favoriteIcon = R.drawable.ic_favorite
-        }
-        binding.btnFavorite.setImageResource(favoriteIcon)
+        updateFavoriteIcon(binding.btnFavorite, item.isFavorite)
     }
 
     override fun onCLick(binding: ViewBinding, item: MovieCard, layoutPosition: Int) {
@@ -135,7 +159,16 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
             }
         }
 
+        // Click Favorite: Optimistic UI update + bounce animation ngay lập tức
         binding.btnFavorite.setOnClickListener {
+            // Đảo trạng thái trong model item
+            val nextFavoriteState = !item.isFavorite
+            item.isFavorite = nextFavoriteState
+            // Cập nhật icon ngay tức thì
+            updateFavoriteIcon(binding.btnFavorite, nextFavoriteState)
+            // Hiệu ứng nảy mượt mà
+            animateBounce(binding.btnFavorite)
+            // Gửi callback cập nhật DB
             val listener = onFavoriteClick
             if (listener != null) {
                 listener(item)
@@ -148,6 +181,31 @@ class BannerAdapter : BaseAdapter<MovieCard, ViewBinding>() {
                 listener(item)
             }
         }
+    }
+
+    private fun updateFavoriteIcon(view: ImageView, isFavorite: Boolean) {
+        val favoriteIcon: Int
+        if (isFavorite) {
+            favoriteIcon = R.drawable.ic_favorite_select
+        } else {
+            favoriteIcon = R.drawable.ic_favorite
+        }
+        view.setImageResource(favoriteIcon)
+    }
+
+    private fun animateBounce(view: View) {
+        view.animate()
+            .scaleX(1.2f)
+            .scaleY(1.2f)
+            .setDuration(100L)
+            .withEndAction {
+                view.animate()
+                    .scaleX(1.0f)
+                    .scaleY(1.0f)
+                    .setDuration(100L)
+                    .start()
+            }
+            .start()
     }
 
     fun showSkeleton(show: Boolean) {

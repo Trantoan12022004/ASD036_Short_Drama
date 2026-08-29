@@ -43,7 +43,6 @@ class MovieCardAdapter1 : BaseAdapter<MovieCard, ViewBinding>() {
     }
 
     override fun addListData(newList: MutableList<MovieCard>) {
-        listData.clear()
         val maxItemCount = 5
         val takeCount: Int
         if (newList.size < maxItemCount) {
@@ -52,6 +51,24 @@ class MovieCardAdapter1 : BaseAdapter<MovieCard, ViewBinding>() {
             takeCount = maxItemCount
         }
         val limitedList = newList.subList(0, takeCount)
+
+        // Nếu danh sách hiện tại không ở chế độ loading và cùng danh sách phim thì không cần re-bind
+        if (!isLoading && listData.size == limitedList.size) {
+            var hasDifference = false
+            for (index in 0 until listData.size) {
+                val currentMovie = listData[index]
+                val newMovie = limitedList[index]
+                if (currentMovie.id != newMovie.id || currentMovie.viewCount != newMovie.viewCount) {
+                    hasDifference = true
+                    break
+                }
+            }
+            if (!hasDifference) {
+                return
+            }
+        }
+
+        listData.clear()
         listData.addAll(limitedList)
         isLoading = false
         notifyDataSetChanged()

@@ -341,7 +341,7 @@ class EpisodeFeedAdapter(
         }
         if (!thumbnailUrl.isNullOrBlank()) {
             Glide.with(binding.ivThumbnail.context)
-                .load(R.drawable.body_frame)
+                .load(thumbnailUrl)
                 .into(binding.ivThumbnail)
         }
         if (!segment.url.isNullOrBlank()) {
