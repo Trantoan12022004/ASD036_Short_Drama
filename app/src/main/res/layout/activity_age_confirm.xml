@@ -7,9 +7,9 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_main"
     android:padding="16dp"
-    tools:context=".ui.age.AgeConfirmActivity">
+    tools:context="com.dramaclips.shortdrama.reel.story.ui.age.AgeConfirmActivity">
 
-    <com.example.basekotlin.util.GlassyCardView
+    <com.dramaclips.shortdrama.reel.story.util.GlassyCardView
         android:id="@+id/glassyCardView"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -19,7 +19,7 @@
         app:layout_constraintEnd_toEndOf="@+id/btn_age_confirm"
         app:layout_constraintStart_toStartOf="@+id/btn_age_confirm"
         app:layout_constraintTop_toTopOf="@+id/btn_age_confirm" />
-    <com.example.basekotlin.util.AlwaysMarqueeTextView
+    <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
         android:id="@+id/btn_age_confirm"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -41,7 +41,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/glassyCardView">
 
-        <com.example.basekotlin.util.AlwaysMarqueeTextView
+        <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -65,7 +65,7 @@
             android:layout_marginTop="16dp"
             android:orientation="horizontal">
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/btnDeny"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
                 android:text="@string/i_m_not_12_yet"
                 android:textColor="@color/white" />
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/btnAgree"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

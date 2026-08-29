@@ -34,7 +34,7 @@
                 android:src="@drawable/ic_movie"
                 app:tint="#FFFFFF" />
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/tvCinemix"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
                 android:src="@drawable/ic_playlist_play"
                 app:tint="#998E9E" />
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/tvPlaylist"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -95,7 +95,7 @@
                 android:src="@drawable/ic_settings"
                 app:tint="#998E9E" />
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/tvSettings"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -49,10 +49,10 @@
 # ---------- NẾU CALL API HOẶC DÙNG FIREBASE READTIME THÌ ADD CLASS VS MODEL SỬ DỤNG   -----------------
 
 
--keep class com.example.basekotlin.ui.splash.SplashActivity.** { *; }
--keep class com.example.basekotlin.ads.** { *; }
+-keep class com.dramaclips.shortdrama.reel.story.ui.splash.SplashActivity.** { *; }
+-keep class com.dramaclips.shortdrama.reel.story.ads.** { *; }
 
 
 #Debug/release đều minifyEnabled true → bắt buộc keep DTO:
--keep class com.example.basekotlin.data.remote.jamendo.** { *; }
--keepclassmembers class com.example.basekotlin.data.remote.jamendo.** { *; }
+-keep class com.dramaclips.shortdrama.reel.story.data.remote.jamendo.** { *; }
+-keepclassmembers class com.dramaclips.shortdrama.reel.story.data.remote.jamendo.** { *; }

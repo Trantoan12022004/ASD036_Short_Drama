@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.basekotlin'
+    namespace 'com.dramaclips.shortdrama.reel.story'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.example.basekotlin"
+        applicationId "com.dramaclips.shortdrama.reel.story"
         minSdk 29
         targetSdk 36
         versionCode 100

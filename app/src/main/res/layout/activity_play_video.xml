@@ -74,7 +74,7 @@
                 android:src="@drawable/ic_arrow_right2" />
 
             <!-- Tiêu đề -->
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:id="@+id/toolbarTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

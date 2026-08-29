@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_main"
-    tools:context=".ui.home.movie_tag.MovieTagActivity">
+    tools:context="com.dramaclips.shortdrama.reel.story.ui.home.movie_tag.MovieTagActivity">
 
     <LinearLayout
         android:id="@+id/llNavigation"
@@ -19,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent"
         android:orientation="horizontal">
 
-        <com.example.basekotlin.util.AlwaysMarqueeTextView
+        <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
             android:id="@+id/tvRecently"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -33,7 +33,7 @@
             android:textColor="@color/white"
             android:text="@string/recently_watched"/>
 
-        <com.example.basekotlin.util.AlwaysMarqueeTextView
+        <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
             android:id="@+id/tvFavorite"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

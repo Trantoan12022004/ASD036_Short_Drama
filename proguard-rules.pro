@@ -1,4 +1,4 @@
 # Keep GlassyCardView
--keep class com.example.basekotlin.util.GlassyCardView {
+-keep class com.dramaclips.shortdrama.reel.story.util.GlassyCardView {
     *;
 }

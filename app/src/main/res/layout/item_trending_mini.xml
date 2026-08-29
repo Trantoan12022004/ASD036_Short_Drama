@@ -42,7 +42,7 @@
 
         </LinearLayout>
 
-    <com.example.basekotlin.util.AlwaysMarqueeTextView
+    <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
         android:id="@+id/tvMovieTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

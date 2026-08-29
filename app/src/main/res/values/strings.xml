@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name" translatable="false">ShortDrama3</string>
+    <string name="app_name" translatable="false">DramaClips: Watch Short Drama</string>
+    <string name="app_name_short" translatable="false">DramaClips</string>
+
     <string name="english" translatable="false">English</string>
     <string name="french" translatable="false">French</string>
     <string name="portuguese" translatable="false">Portuguese</string>

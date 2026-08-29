@@ -12,7 +12,7 @@
             android:layout_height="wrap_content"
             android:gravity="start|center_vertical"
             android:padding="16dp"
-            android:text="@string/app_name_1"
+            android:text="@string/app_name_short"
             android:textColor="#FFFFFF"
             android:fontFamily="@font/archivo_bold"
             android:textSize="24sp"

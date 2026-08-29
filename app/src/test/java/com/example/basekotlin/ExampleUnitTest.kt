@@ -1,4 +1,4 @@
-package com.example.basekotlin
+package com.dramaclips.shortdrama.reel.story
 
 import org.junit.Test
 

@@ -125,7 +125,7 @@
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_play" />
 
-            <com.example.basekotlin.util.AlwaysMarqueeTextView
+            <com.dramaclips.shortdrama.reel.story.util.AlwaysMarqueeTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter_18pt_semibold"
