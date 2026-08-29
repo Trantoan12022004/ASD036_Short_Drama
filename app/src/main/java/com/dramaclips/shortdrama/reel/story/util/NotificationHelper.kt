@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.dramaclips.shortdrama.reel.story.ui.splash.SplashActivity
+import com.dramaclips.shortdrama.reel.story.ui.splash.SplashActivityOld
 import com.dramaclips.shortdrama.reel.story.R
 import kotlin.random.Random
 
@@ -39,7 +39,7 @@ object NotificationHelper {
         }
 
         // 1. Tạo Intent để mở SplashActivity khi người dùng nhấn vào thông báo
-        val intent = Intent(context, SplashActivity::class.java).apply {
+        val intent = Intent(context, SplashActivityOld::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         val pendingIntent = PendingIntent.getActivity(

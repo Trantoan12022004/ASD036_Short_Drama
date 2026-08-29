@@ -9,7 +9,7 @@ import com.dramaclips.shortdrama.reel.story.base.tap
 import com.dramaclips.shortdrama.reel.story.base.visible
 import com.dramaclips.shortdrama.reel.story.model.LanguageModel
 import com.dramaclips.shortdrama.reel.story.ui.about.AboutActivity
-import com.dramaclips.shortdrama.reel.story.ui.language.LanguageActivity
+import com.dramaclips.shortdrama.reel.story.ui.language.LanguageActivityOld
 import com.dramaclips.shortdrama.reel.story.util.InsertListManager
 import com.dramaclips.shortdrama.reel.story.util.SharedPreUtils
 import com.dramaclips.shortdrama.reel.story.util.SystemUtil
@@ -53,7 +53,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
     override fun bindView() {
         // Xử lý click chọn ngôn ngữ
         binding.btnLanguage.tap {
-            startNextActivity(LanguageActivity::class.java, null)
+            startNextActivity(LanguageActivityOld::class.java, null)
         }
 
         // Xử lý click chia sẻ ứng dụng

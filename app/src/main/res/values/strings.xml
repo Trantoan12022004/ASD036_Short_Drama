@@ -134,4 +134,29 @@
     </string-array>
 
 
+    <!--    text activity intro-->
+    <string name="title_intro_1">Browse Safely</string>
+    <string name="title_intro_2">Speedy Internet</string>
+    <string name="title_intro_3">Explore Unlimted Web</string>
+    <string name="description_intro_1">Keep your data safe and stay anonymous</string>
+    <string name="description_intro_2">Enjoy swift browsing with free servers</string>
+    <string name="description_intro_3">Surf the Internet with secure connection</string>
+    <string name="cannot_access_this_file">Cannot access this file</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="string_language">Language</string>
+    <string name="update_available">Update available</string>
+    <string name="what_s_new">What\'s new</string>
+    <string name="to_use_this_app_download_the_latest_version">To use this app, download the latest version</string>
+    <string name="update">Update</string>
+    <string name="retry">Retry</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">Thank you for taking the time to rate us. I\'m really appreciate that.</string>
+    <string name="txt_language">Language</string>
+    <string name="are_you_sure_you_want_to_exit">Are you sure you want to exit?</string>
+    <string name="please_check_your_internet_connection_and_try_again">Please check your internet connection and try again</string>
+    <string name="got_it">Got it</string>
+    <string name="get_started">Get Started</string>
+    <string name="history">History</string>
+    <string name="clear_history">Clear History</string>
+    <string name="rating">Rating</string>
+    <string name="chat">Chat</string>
 </resources>

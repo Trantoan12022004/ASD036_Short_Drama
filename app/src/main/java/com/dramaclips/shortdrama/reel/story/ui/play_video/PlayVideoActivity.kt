@@ -37,7 +37,7 @@ import com.dramaclips.shortdrama.reel.story.dialog.SelectLanguage
 import com.dramaclips.shortdrama.reel.story.R
 import com.dramaclips.shortdrama.reel.story.databinding.ActivityPlayVideoBinding
 import com.dramaclips.shortdrama.reel.story.ui.home.MainViewModel
-import com.dramaclips.shortdrama.reel.story.ui.home.no_internet.NoInternetActivity
+import com.dramaclips.shortdrama.reel.story.ui.home.no_internet.NoInternetActivityOld
 import com.dramaclips.shortdrama.reel.story.ui.play_video.adapter.EpisodeFeedAdapter
 import com.dramaclips.shortdrama.reel.story.ui.play_video.adapter.EpisodeNumberAdapter
 import com.dramaclips.shortdrama.reel.story.ui.play_video.model.PlayVideoMapper
@@ -1081,7 +1081,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
             runOnUiThread {
                 val isActivityAlive = !isFinishing && !isDestroyed
                 if (isActivityAlive) {
-                    startNextActivity(NoInternetActivity::class.java, null)
+                    startNextActivity(NoInternetActivityOld::class.java, null)
                 }
             }
         }
@@ -1108,7 +1108,7 @@ class PlayVideoActivity : BaseActivity<ActivityPlayVideoBinding>(ActivityPlayVid
         val isConnected = IsNetWork.haveNetworkConnection(this)
         if (!isConnected) {
             // Chuyển sang màn hình NoInternetActivity
-            startNextActivity(NoInternetActivity::class.java, null)
+            startNextActivity(NoInternetActivityOld::class.java, null)
         }
     }
 

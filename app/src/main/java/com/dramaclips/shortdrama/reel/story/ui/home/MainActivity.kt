@@ -12,7 +12,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.dramaclips.shortdrama.reel.story.ads.IsNetWork
 import com.dramaclips.shortdrama.reel.story.base.BaseActivity
 import com.dramaclips.shortdrama.reel.story.base.tap
-import com.dramaclips.shortdrama.reel.story.ui.home.no_internet.NoInternetActivity
+import com.dramaclips.shortdrama.reel.story.ui.home.no_internet.NoInternetActivityOld
 import com.dramaclips.shortdrama.reel.story.ui.home.search.SearchActivity
 import com.dramaclips.shortdrama.reel.story.R
 import com.dramaclips.shortdrama.reel.story.databinding.ActivityMainBinding
@@ -61,7 +61,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
         val isConnected = IsNetWork.haveNetworkConnection(this)
         if (!isConnected) {
             // Chuyển sang màn hình NoInternetActivity
-            startNextActivity(NoInternetActivity::class.java, null)
+            startNextActivity(NoInternetActivityOld::class.java, null)
         }
     }
 

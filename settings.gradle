@@ -1,3 +1,8 @@
 rootProject.name = "ShortDrama3"
 include ':app'
 include ':security'
+
+include ':B9UI'
+include ':B9Default'
+include ':B9Util'
+include ':B9Ads'

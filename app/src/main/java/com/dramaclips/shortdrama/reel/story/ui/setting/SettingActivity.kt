@@ -5,7 +5,7 @@ import com.dramaclips.shortdrama.reel.story.base.gone
 import com.dramaclips.shortdrama.reel.story.base.tap
 import com.dramaclips.shortdrama.reel.story.base.visible
 import com.dramaclips.shortdrama.reel.story.ui.about.AboutActivity
-import com.dramaclips.shortdrama.reel.story.ui.language.LanguageActivity
+import com.dramaclips.shortdrama.reel.story.ui.language.LanguageActivityOld
 import com.dramaclips.shortdrama.reel.story.util.InsertListManager
 import com.dramaclips.shortdrama.reel.story.util.SharedPreUtils
 import com.dramaclips.shortdrama.reel.story.util.SystemUtil
@@ -36,7 +36,7 @@ class SettingActivity : BaseActivity<ActivitySettingsBinding>(ActivitySettingsBi
 
     override fun bindView() {
 
-        binding.btnLanguage.tap { startNextActivity(LanguageActivity::class.java, null) }
+        binding.btnLanguage.tap { startNextActivity(LanguageActivityOld::class.java, null) }
 
         binding.btnShare.tap { shareApp() }
 
