@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="#06090E">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ad_unit_content"
@@ -70,7 +70,7 @@
             android:ellipsize="end"
             android:maxLines="2"
             android:text="hellop .this ius dsa dsadsa aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-            android:textColor="@color/darkBlack"
+            android:textColor="#CCE5E5E5"
             android:textSize="14sp"
             android:layout_marginBottom="5dp"
             app:layout_constraintEnd_toEndOf="parent"

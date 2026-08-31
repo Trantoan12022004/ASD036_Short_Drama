@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0D0E12">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/vpIntro"
@@ -30,7 +31,7 @@
             android:layout_marginStart="120dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
             android:id="@+id/indicator"
@@ -38,15 +39,15 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginBottom="0dp"
-            app:dotsColor="#5AB2FF"
+            android:padding="10dp"
+            app:dotsColor="#808080"
             app:dotsSize="8dp"
             app:dotsSpacing="4dp"
             app:dotsWidthFactor="4"
-            android:padding="10dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/viewdot"
             app:layout_constraintTop_toTopOf="parent"
-            app:selectedDotColor="#5AB2FF">
+            app:selectedDotColor="#7B9DFF">
 
         </com.tbuonomo.viewpagerdotsindicator.DotsIndicator>
 
@@ -56,10 +57,10 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="14dp"
             android:layout_marginBottom="0dp"
-            android:fontFamily="@font/inter_semibold"
+            android:fontFamily="@font/inter_medium"
             android:gravity="center"
             android:text="@string/next"
-            android:textColor="#5AB2FF"
+            android:textColor="#7B9DFF"
             android:textSize="20sp"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -74,9 +75,9 @@
         android:layout_width="1dp"
         android:layout_height="1dp"
         android:layout_marginBottom="120dp"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btn_next"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/btn_next"/>
+        app:layout_constraintStart_toStartOf="parent" />
 
 
     <TextView
@@ -84,33 +85,33 @@
         android:layout_width="0dp"
         android:layout_height="50dp"
         android:layout_marginHorizontal="26dp"
+        android:layout_marginBottom="27dp"
+        android:background="@drawable/bg_native_button"
         android:gravity="center"
         android:text="@string/next"
-        android:background="@drawable/bg_native_button"
-        android:layout_marginBottom="27dp"
         android:textColor="@color/white"
         android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/fr_ad_bottom"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/fr_ad_bottom" />
+        app:layout_constraintStart_toStartOf="parent" />
 
-<!--    <androidx.constraintlayout.widget.ConstraintLayout-->
-<!--        android:id="@+id/layout_next_button"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/fr_ad_bottom">-->
-<!--        <Button-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginHorizontal="20dp"-->
-<!--            android:id="@+id/btn_next"-->
-<!--            android:text="@string/next"-->
-<!--            android:visibility="gone"-->
-<!--            app:layout_constraintTop_toTopOf="parent"-->
-<!--            app:layout_constraintLeft_toLeftOf="parent">-->
-<!--        </Button>-->
-<!--    </androidx.constraintlayout.widget.ConstraintLayout>-->
+    <!--    <androidx.constraintlayout.widget.ConstraintLayout-->
+    <!--        android:id="@+id/layout_next_button"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        app:layout_constraintBottom_toBottomOf="parent"-->
+    <!--        app:layout_constraintBottom_toTopOf="@+id/fr_ad_bottom">-->
+    <!--        <Button-->
+    <!--            android:layout_width="match_parent"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:layout_marginHorizontal="20dp"-->
+    <!--            android:id="@+id/btn_next"-->
+    <!--            android:text="@string/next"-->
+    <!--            android:visibility="gone"-->
+    <!--            app:layout_constraintTop_toTopOf="parent"-->
+    <!--            app:layout_constraintLeft_toLeftOf="parent">-->
+    <!--        </Button>-->
+    <!--    </androidx.constraintlayout.widget.ConstraintLayout>-->
 
     <FrameLayout
         android:id="@+id/fr_ad_bottom"
@@ -118,19 +119,19 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"/>
+        app:layout_constraintStart_toStartOf="parent" />
 
     <FrameLayout
         android:id="@+id/fr_ad_full"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
         android:clickable="true"
         android:focusable="true"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivCloseNativeFull"

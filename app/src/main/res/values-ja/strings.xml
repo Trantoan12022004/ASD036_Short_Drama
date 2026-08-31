@@ -117,4 +117,31 @@
     <string name="nothing_is_here">ここには何もない</string>
     <string name="start_watching_something_to_make_this_list_full">このリストを完成させるために何かを見始めてください</string>
     <string name="no_subtitles_available">この映画は字幕に対応していません</string>
+
+    <string name="title_intro_1">巨大な映画セット</string>
+    <string name="title_intro_2">新作デイリードラマショート</string>
+    <string name="title_intro_3">お気に入りのショートパンツセーバー</string>
+    <string name="title_intro_4">滑らかで高品質</string>
+    <string name="description_intro_1">すぐに再生できる膨大な数の映画コレクション</string>
+    <string name="description_intro_2">毎日楽しめる短編映画</string>
+    <string name="description_intro_3">お気に入りの短編をブックマークに入れてください</string>
+    <string name="description_intro_4">高画質のショート動画をお楽しみください</string>
+    <string name="cannot_access_this_file">このファイルにアクセスできません</string>
+    <string name="something_went_wrong">何らかの問題が発生しました</string>
+    <string name="string_language">言語</string>
+    <string name="update_available">アップデートが利用可能です</string>
+    <string name="what_s_new">新着情報</string>
+    <string name="to_use_this_app_download_the_latest_version">このアプリを使用するには、最新バージョンをダウンロードしてください。</string>
+    <string name="update">アップデート</string>
+    <string name="retry">リトライ</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">評価していただきありがとうございます。大変感謝しております。</string>
+    <string name="txt_language">言語</string>
+    <string name="are_you_sure_you_want_to_exit">本当に終了しますか？</string>
+    <string name="please_check_your_internet_connection_and_try_again">インターネット接続を確認して、もう一度お試しください。</string>
+    <string name="got_it">わかった</string>
+    <string name="get_started">さあ始めましょう</string>
+    <string name="history">歴史</string>
+    <string name="clear_history">履歴を消去</string>
+    <string name="rating">評価</string>
+    <string name="chat">チャット</string>
 </resources>

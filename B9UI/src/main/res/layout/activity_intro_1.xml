@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0D0E12">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/vpIntro"
@@ -12,40 +13,41 @@
         android:layout_height="0dp"
         android:layout_marginBottom="24dp"
         android:overScrollMode="never"
-        app:layout_goneMarginBottom="0dp"
         app:layout_constraintBottom_toTopOf="@id/indicator"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginBottom="0dp" />
 
     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
         android:id="@+id/indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
-        app:dotsColor="#5AB2FF"
+        app:dotsColor="#808080"
         app:dotsSize="8dp"
         app:dotsSpacing="4dp"
         app:dotsWidthFactor="4"
-        app:layout_constraintTop_toTopOf="@id/tv_next"
         app:layout_constraintBottom_toBottomOf="@id/tv_next"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:selectedDotColor="#5AB2FF" />
+        app:layout_constraintTop_toTopOf="@id/tv_next"
+        app:selectedDotColor="#7B9DFF" />
 
     <TextView
         android:id="@+id/tv_next"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
-        android:fontFamily="@font/inter_semibold"
+        android:layout_marginBottom="16dp"
+        android:fontFamily="@font/inter_medium"
         android:gravity="center"
         android:text="@string/next"
-        android:textColor="#5AB2FF"
+        android:textColor="#7B9DFF"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@id/btn_next"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         tools:ignore="TextSizeCheck" />
 
     <TextView

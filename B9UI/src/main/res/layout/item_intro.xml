@@ -6,32 +6,42 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/imgIntro"
-        android:src="@drawable/img_intro1"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:scaleType="fitCenter"
+        android:layout_marginBottom="16dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/img_intro1"
         app:layout_constraintBottom_toTopOf="@id/tv_title"
         app:layout_constraintTop_toTopOf="parent" />
 
 
     <TextView
         android:id="@+id/tv_title"
-        style="@style/CustomText_Black_20"
-        android:layout_width="wrap_content"
+        style="@style/tittle_large"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="4dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:singleLine="true"
         android:text="Wellcome to Beautify"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@id/tv_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/tv_content"
-        style="@style/CustomText_Black_12"
-        android:layout_width="wrap_content"
+        style="@style/body_medium"
+        android:layout_width="match_parent"
+        android:layout_marginHorizontal="16dp"
+        android:textColor="#CCFFFFFF"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="24dp"
+        android:ellipsize="end"
         android:gravity="center"
+        android:singleLine="true"
         android:text="Let AI help you discover your potential beauty"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

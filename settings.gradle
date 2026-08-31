@@ -1,7 +1,6 @@
-rootProject.name = "ShortDrama3"
+rootProject.name = "ASD036 - ShortDrama3"
 include ':app'
 include ':security'
-
 include ':B9UI'
 include ':B9Default'
 include ':B9Util'

@@ -135,12 +135,15 @@
 
 
     <!--    text activity intro-->
-    <string name="title_intro_1">Browse Safely</string>
-    <string name="title_intro_2">Speedy Internet</string>
-    <string name="title_intro_3">Explore Unlimted Web</string>
-    <string name="description_intro_1">Keep your data safe and stay anonymous</string>
-    <string name="description_intro_2">Enjoy swift browsing with free servers</string>
-    <string name="description_intro_3">Surf the Internet with secure connection</string>
+    <string name="title_intro_1">Enormous Film Set</string>
+    <string name="title_intro_2">New Daily Drama Shorts</string>
+    <string name="title_intro_3">Favorite Shorts Saver</string>
+    <string name="title_intro_4">Smooth &amp; High Quality</string>
+    <string name="description_intro_1">A huge collections of film ready to play</string>
+    <string name="description_intro_2">Everyday entertaining shorts to watch</string>
+    <string name="description_intro_3">Put the short you love in bookmark</string>
+    <string name="description_intro_4">High definition shorts for you to enjoy</string>
+
     <string name="cannot_access_this_file">Cannot access this file</string>
     <string name="something_went_wrong">Something went wrong</string>
     <string name="string_language">Language</string>

@@ -9,6 +9,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.viewpager2.widget.ViewPager2
+import com.b9ads.admob.bannerAds.collapsible.BannerGravity
+import com.b9default.a1_common_utils.ad.AdCommon
+import com.b9default.a1_common_utils.model_remote_config.ads.RemoteConfigAdNativeCollap
+import com.b9utils.util.remoteconfig.RemoteConfigOrigin
 import com.dramaclips.shortdrama.reel.story.ads.IsNetWork
 import com.dramaclips.shortdrama.reel.story.base.BaseActivity
 import com.dramaclips.shortdrama.reel.story.base.tap
@@ -16,6 +20,7 @@ import com.dramaclips.shortdrama.reel.story.ui.home.no_internet.NoInternetActivi
 import com.dramaclips.shortdrama.reel.story.ui.home.search.SearchActivity
 import com.dramaclips.shortdrama.reel.story.R
 import com.dramaclips.shortdrama.reel.story.databinding.ActivityMainBinding
+import com.dramaclips.shortdrama.reel.story.util.RemoteKey
 
 class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::inflate) {
 
@@ -26,6 +31,25 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
 
 
     override fun initView() {
+        val nativeCollapModel = RemoteConfigOrigin.getConfigObject(
+            this,
+            RemoteKey.AD_NATIVE_COLLAP,
+            RemoteConfigAdNativeCollap::class.java
+        )
+        AdCommon.loadAndShowNativeCollapse(
+            lifecycle,
+            RemoteKey.AD_NATIVE_COLLAP,
+            binding.frAds,
+            nativeCollapModel
+        )
+        AdCommon.loadAndShowAdBanner(
+            lifecycle,
+            RemoteKey.AD_NATIVE_COLLAP,
+            binding.frBanner,
+            BannerGravity.BOTTOM,
+            nativeCollapModel?.banner
+        )
+
         // Setup Tabs
         tabLayouts.addAll(listOf(binding.viewBottom.tabCinemix, binding.viewBottom.tabPlaylist, binding.viewBottom.tabSettings))
         tabIcons.addAll(listOf(binding.viewBottom.ivCinemix, binding.viewBottom.ivPlaylist, binding.viewBottom.ivSettings))

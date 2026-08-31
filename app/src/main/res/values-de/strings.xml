@@ -117,4 +117,31 @@
     <string name="search_result_not_found">Suchergebnis nicht gefunden</string>
     <string name="nothing_is_here">Hier ist nichts.</string>
     <string name="start_watching_something_to_make_this_list_full">Fang an, etwas anzusehen, um diese Liste zu vervollständigen.</string>
+
+    <string name="title_intro_1">Enormes Filmset</string>
+    <string name="title_intro_2">Neue tägliche Drama-Kurzfilme</string>
+    <string name="title_intro_3">Lieblings-Shorts-Sparer</string>
+    <string name="title_intro_4">Reibungslos und von hoher Qualität</string>
+    <string name="description_intro_1">Eine riesige Sammlung abspielbereiter Filme</string>
+    <string name="description_intro_2">Unterhaltsame Kurzfilme für jeden Tag</string>
+    <string name="description_intro_3">Speichere die Kurzgeschichte, die dir gefällt, als Lesezeichen.</string>
+    <string name="description_intro_4">Hochauflösende Kurzfilme zum Genießen</string>
+    <string name="cannot_access_this_file">Diese Datei kann nicht geöffnet werden.</string>
+    <string name="something_went_wrong">Etwas ist schiefgelaufen.</string>
+    <string name="string_language">Sprache</string>
+    <string name="update_available">Update verfügbar</string>
+    <string name="what_s_new">Was ist neu</string>
+    <string name="to_use_this_app_download_the_latest_version">Um diese App zu nutzen, laden Sie die neueste Version herunter.</string>
+    <string name="update">Aktualisieren</string>
+    <string name="retry">Wiederholen</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">Vielen Dank, dass Sie sich die Zeit genommen haben, uns zu bewerten. Ich weiß das sehr zu schätzen.</string>
+    <string name="txt_language">Sprache</string>
+    <string name="are_you_sure_you_want_to_exit">Möchten Sie den Vorgang wirklich beenden?</string>
+    <string name="please_check_your_internet_connection_and_try_again">Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</string>
+    <string name="got_it">Habe es</string>
+    <string name="get_started">Los geht\'s</string>
+    <string name="history">Geschichte</string>
+    <string name="clear_history">Verlauf löschen</string>
+    <string name="rating">Bewertung</string>
+    <string name="chat">Chat</string>
 </resources>

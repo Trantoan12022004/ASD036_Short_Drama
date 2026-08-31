@@ -10,6 +10,7 @@ import android.widget.CompoundButton
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
+import com.b9default.a1_common_utils.ad.AdCommon
 import com.dramaclips.shortdrama.reel.story.base.BaseActivity
 import com.dramaclips.shortdrama.reel.story.base.tap
 import com.dramaclips.shortdrama.reel.story.ui.age.AgeConfirmActivity
@@ -18,6 +19,7 @@ import com.dramaclips.shortdrama.reel.story.util.GlobalData
 import com.dramaclips.shortdrama.reel.story.util.PermissionManager
 import com.dramaclips.shortdrama.reel.story.util.SharedPreUtils
 import com.dramaclips.shortdrama.reel.story.databinding.ActivityPermissionBinding
+import com.dramaclips.shortdrama.reel.story.util.RemoteKey
 
 class PermissionActivity :
     BaseActivity<ActivityPermissionBinding>(ActivityPermissionBinding::inflate) {
@@ -41,6 +43,10 @@ class PermissionActivity :
         }
 
     override fun initView() {
+        AdCommon.loadAndShowAdNativeAdvance(
+            lifecycle, RemoteKey.AD_NATIVE_PERMISSION, binding.frAds
+        )
+
         // Lấy số lần đã bấm yêu cầu quyền từ SharedPreferences
         notificationClickCount = sharedPreUtils.getNotificationPermissionClickCount(this)
         memoryClickCount = sharedPreUtils.getMemoryPermissionClickCount(this)

@@ -117,4 +117,31 @@
     <string name="search_result_not_found">Resultado da pesquisa não encontrado</string>
     <string name="nothing_is_here">Não há nada aqui.</string>
     <string name="start_watching_something_to_make_this_list_full">Comece a assistir alguma coisa para completar esta lista.</string>
+
+    <string name="title_intro_1">Enorme cenário de filmagem</string>
+    <string name="title_intro_2">Novos vídeos curtos de drama diários</string>
+    <string name="title_intro_3">Shorts favoritos para economizar</string>
+    <string name="title_intro_4">Suave e de alta qualidade</string>
+    <string name="description_intro_1">Uma enorme coleção de filmes prontos para reprodução.</string>
+    <string name="description_intro_2">Curtas-metragens divertidas para assistir todos os dias.</string>
+    <string name="description_intro_3">Adicione o curta que você mais gosta aos seus favoritos.</string>
+    <string name="description_intro_4">Curtas em alta definição para você curtir.</string>
+    <string name="cannot_access_this_file">Não é possível acessar este arquivo.</string>
+    <string name="something_went_wrong">Algo deu errado</string>
+    <string name="string_language">Linguagem</string>
+    <string name="update_available">Atualização disponível</string>
+    <string name="what_s_new">O que há de novo</string>
+    <string name="to_use_this_app_download_the_latest_version">Para usar este aplicativo, baixe a versão mais recente.</string>
+    <string name="update">Atualizar</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">Obrigado por dedicar seu tempo para nos avaliar. Agradeço muito.</string>
+    <string name="txt_language">Linguagem</string>
+    <string name="are_you_sure_you_want_to_exit">Tem certeza de que deseja sair?</string>
+    <string name="please_check_your_internet_connection_and_try_again">Por favor, verifique sua conexão com a internet e tente novamente.</string>
+    <string name="got_it">Entendi</string>
+    <string name="get_started">Comece agora</string>
+    <string name="history">História</string>
+    <string name="clear_history">Histórico claro</string>
+    <string name="rating">Avaliação</string>
+    <string name="chat">Bater papo</string>
 </resources>

@@ -117,4 +117,31 @@
     <string name="nothing_is_here">여기에는 아무것도 없습니다</string>
     <string name="start_watching_something_to_make_this_list_full">이 목록을 완성하기 위해 영상 시청을 시작해 보세요.</string>
     <string name="no_subtitles_available">이 영화는 자막을 지원하지 않습니다.</string>
+
+    <string name="title_intro_1">거대한 영화 세트장</string>
+    <string name="title_intro_2">새로운 일일 드라마 단편</string>
+    <string name="title_intro_3">좋아하는 반바지 보관함</string>
+    <string name="title_intro_4">매끄럽고 고품질</string>
+    <string name="description_intro_1">재생할 수 있는 방대한 영화 컬렉션</string>
+    <string name="description_intro_2">매일 즐길 수 있는 재미있는 짧은 영상들</string>
+    <string name="description_intro_3">마음에 드는 단편 영화를 즐겨찾기에 추가하세요.</string>
+    <string name="description_intro_4">고화질 단편 영화를 즐겨보세요</string>
+    <string name="cannot_access_this_file">이 파일에 접근할 수 없습니다.</string>
+    <string name="something_went_wrong">뭔가 잘못됐어요</string>
+    <string name="string_language">언어</string>
+    <string name="update_available">업데이트 가능</string>
+    <string name="what_s_new">새로운 소식</string>
+    <string name="to_use_this_app_download_the_latest_version">이 앱을 사용하려면 최신 버전을 다운로드하세요.</string>
+    <string name="update">업데이트</string>
+    <string name="retry">다시 해 보다</string>
+    <string name="thank_you_for_taking_the_time_to_rate_us_i_m_really_appreciate_that">시간을 내어 평가해 주셔서 감사합니다. 정말 감사드립니다.</string>
+    <string name="txt_language">언어</string>
+    <string name="are_you_sure_you_want_to_exit">정말 나가시겠습니까?</string>
+    <string name="please_check_your_internet_connection_and_try_again">인터넷 연결 상태를 확인하고 다시 시도해 주세요.</string>
+    <string name="got_it">알았어요</string>
+    <string name="get_started">시작하기</string>
+    <string name="history">역사</string>
+    <string name="clear_history">기록 삭제</string>
+    <string name="rating">평가</string>
+    <string name="chat">채팅</string>
 </resources>

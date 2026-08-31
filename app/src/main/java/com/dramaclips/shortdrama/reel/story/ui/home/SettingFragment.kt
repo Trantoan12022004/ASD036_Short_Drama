@@ -3,6 +3,7 @@ package com.dramaclips.shortdrama.reel.story.ui.home
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import com.b9default.ui.language.LanguageSettingActivity
 import com.dramaclips.shortdrama.reel.story.base.BaseFragment
 import com.dramaclips.shortdrama.reel.story.base.gone
 import com.dramaclips.shortdrama.reel.story.base.tap
@@ -53,7 +54,7 @@ class SettingFragment : BaseFragment<FragmentSettingBinding>() {
     override fun bindView() {
         // Xử lý click chọn ngôn ngữ
         binding.btnLanguage.tap {
-            startNextActivity(LanguageActivityOld::class.java, null)
+            startNextActivity(LanguageSettingActivity::class.java, null)
         }
 
         // Xử lý click chia sẻ ứng dụng

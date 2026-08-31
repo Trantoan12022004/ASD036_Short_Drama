@@ -25,16 +25,16 @@
     <color name="color_808080_30">#4D808080</color>
     <color name="disable_color">#898989</color>
 
-    <color name="language_selected_text_color">#FFFFFF</color>
-    <color name="language_unselected_text_color">#000000</color>
+    <color name="language_selected_text_color">#7B9DFF</color>
+    <color name="language_unselected_text_color">#FFFFFF</color>
 
 
-    <color name="lang_select_color">#FFFFFF</color>
-    <color name="lang_unselect_color">#1A1A1A</color>
+    <color name="lang_select_color">#7B9DFF</color>
+    <color name="lang_unselect_color">#FFFFFF</color>
     <color name="region_select_color">#80FFFFFF</color>
-    <color name="region_unselect_color">#B2B2B2</color>
-    <color name="extra_region_select_color">#FFFFFF</color>
-    <color name="extra_region_unselect_color">#1A1A1A</color>
+    <color name="region_unselect_color">#80FFFFFF</color>
+    <color name="extra_region_select_color">#7B9DFF</color>
+    <color name="extra_region_unselect_color">#FFFFFF</color>
     <color name="color_E5E5E5">#E5E5E5</color>
 
 </resources>
