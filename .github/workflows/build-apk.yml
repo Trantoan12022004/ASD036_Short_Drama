@@ -26,20 +26,25 @@ jobs:
       - name: 3. Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: 4. Create local.properties
+      - name: 4. Install NDK and CMake
+        run: |
+          echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" "cmake;3.22.1"
+
+      - name: 5. Create local.properties
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "ndk.dir=$ANDROID_HOME/ndk/28.2.13676358" >> local.properties
           echo "JAMENDO_CLIENT_ID=${{ secrets.JAMENDO_CLIENT_ID || 'f2d12b98' }}" >> local.properties
 
-      - name: 5. Grant execute permission for gradlew
+      - name: 6. Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: 6. Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: 7. Build Debug APK
+        run: ./gradlew assembleFor_dev_Debug --stacktrace
 
-      - name: 7. Upload APK Artifact
+      - name: 8. Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: App-Debug-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: App-Dev-Debug-APK
+          path: app/build/outputs/apk/**/*.apk
           retention-days: 7
